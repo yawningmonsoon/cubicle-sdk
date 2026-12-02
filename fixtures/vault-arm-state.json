@@ -1,0 +1,180 @@
+{
+ "id": "vault-arm-state",
+ "recorded": "2026-12-02T10:04:37.999Z",
+ "request": {
+  "host": "coord",
+  "method": "GET",
+  "path": "/v1/vault/arm",
+  "query": {
+   "vault": "vault:tenant:tenant-3"
+  }
+ },
+ "response": {
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+   "ok": true,
+   "schema": "taifoon.vault.arm.v1",
+   "vault": "vault:tenant:tenant-3",
+   "tenant": "tenant-3",
+   "arm": {
+    "vault": "vault:tenant:tenant-3",
+    "armed": true,
+    "policy": "0x711047bad6c5a2e4ee99d2fa41a12168bd9c68cfc213567b9a8595e50125cfd7",
+    "expires": 1792946979,
+    "nonce": 1,
+    "signature": "0x9957357dc0f693a45704c40fe997355975358c0572ac72175879b0dfb49e89710b378db7811725634c30587163a6e07b0e2f9adcdbae34efec2d70602a9ea3ba1b",
+    "signer": "0x7405Ef9FE6744471c54afeF85c821329cdD46126",
+    "recorded_at": "2026-10-18T16:49:41.000Z"
+   },
+   "policy_hash": "0x711047bad6c5a2e4ee99d2fa41a12168bd9c68cfc213567b9a8595e50125cfd7",
+   "owner_key": "0x7405Ef9FE6744471c54afeF85c821329cdD46126",
+   "state": "expired",
+   "armed_until": null,
+   "next_nonce": 2,
+   "max_days": 30,
+   "eip712": {
+    "domain": {
+     "name": "Taifoon Vault",
+     "version": "1"
+    },
+    "primaryType": "VaultArm",
+    "types": {
+     "VaultArm": [
+      {
+       "name": "vault",
+       "type": "string"
+      },
+      {
+       "name": "armed",
+       "type": "bool"
+      },
+      {
+       "name": "policy",
+       "type": "bytes32"
+      },
+      {
+       "name": "expires",
+       "type": "uint64"
+      },
+      {
+       "name": "nonce",
+       "type": "uint64"
+      }
+     ]
+    }
+   },
+   "addresses": [
+    {
+     "purpose": "vault",
+     "address": "0x771Ef2673eAdF43B02a674a3b458800F6FD8761d"
+    },
+    {
+     "purpose": "topup",
+     "address": "0x374289e0A1E14721c84eBd042cf783dA6019fC04"
+    },
+    {
+     "purpose": "spend",
+     "address": "0xE587B70BfAf3a91e8B8DD70d0Ca57795b7AF5fdE"
+    }
+   ],
+   "chains": [
+    "eip155:4663"
+   ],
+   "caps": {
+    "spend": {
+     "per_tx_usdc": 10,
+     "per_day_usdc": 20,
+     "payees": [
+      "x-api-key",
+      "settler",
+      "layer"
+     ],
+     "settler_max_bps_over_quote": 2000
+    },
+    "debit": {
+     "asset": "GRID",
+     "per_call": 1,
+     "per_day": 500,
+     "per_month": 5000,
+     "payee": "taifoon-energy"
+    },
+    "keys": [
+     {
+      "label": "tenant-3-live",
+      "roles": [
+       "creator",
+       "buyback",
+       "airdrop",
+       "pitstop"
+      ],
+      "permissions": [
+       "read",
+       "trade",
+       "withdraw",
+       "transfer",
+       "manage"
+      ],
+      "day_grid": 2000,
+      "month_grid": 30000,
+      "day_usdc": 20,
+      "per_minute": 600
+     },
+     {
+      "label": "pons-buyback",
+      "roles": [
+       "buyback",
+       "creator"
+      ],
+      "permissions": [
+       "read",
+       "trade"
+      ],
+      "day_grid": 1000,
+      "month_grid": 15000,
+      "day_usdc": 10,
+      "per_minute": 120
+     }
+    ],
+    "program": "pons-buyback",
+    "program_limits": {
+     "MM_BAND_ETH": "0.01",
+     "MM_MAX_ETH": "0.03",
+     "GAS_CAP_ETH": "0.01",
+     "SLIPPAGE_BPS": "300",
+     "MM_DIP_PCT": "5",
+     "MM_TAKE_PCT": "8",
+     "MIN_WETH": "0.0005",
+     "SWEEP_MIN_ETH": "0.002",
+     "SWEEP_MAX_GAS_BPS": "200",
+     "HOLD_MIN": "500000",
+     "MAX_RECIPIENTS": "500",
+     "MM_DIP_MAX_PCT": "40",
+     "DAY_MAX_ETH": "0.05",
+     "MAX_FEE_GWEI": "1",
+     "AIRDROP_MAX_SHARE_BPS": "1000"
+    }
+   },
+   "cockpit": "https://www.taifoon.io/cockpit?tab=vaults&vault=vault%3Atenant%3Atenant-3",
+   "get_key": {
+    "free": true,
+    "why": "a free key in one call (no payment, nothing signed): send it as X-API-Key for its own budget on /v1/demands, /gw/rpc, /gw/mcp and /v1/agents/register",
+    "http": {
+     "method": "POST",
+     "url": "https://coord.taifoon.dev/v1/register",
+     "body": {},
+     "optional": {
+      "wallet_address": "0x… a label for your tenant; nothing is signed"
+     }
+    },
+    "mcp": {
+     "server": "https://coord.taifoon.dev/mcp",
+     "tool": "taifoon_register",
+     "arguments": {}
+    },
+    "cli": "npx @taifoon/cli login --free",
+    "quickstart": "https://coord.taifoon.dev/v1/quickstart"
+   }
+  }
+ }
+}

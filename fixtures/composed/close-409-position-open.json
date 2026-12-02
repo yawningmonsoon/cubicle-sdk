@@ -1,0 +1,29 @@
+{
+ "id": "close-409-position-open",
+ "composed_from": "taifoon-orderbook crates/orderbook-warp/src/api/account_close.rs (763f0eb): position_open, passed through by cubicle-deck app/api/agents/close/route.ts (6cc0d1d0)",
+ "request": {
+  "host": "deck",
+  "method": "POST",
+  "path": "/agents/close",
+  "query": {},
+  "body": {
+   "confirm": "fixture-agent"
+  }
+ },
+ "response": {
+  "status": 409,
+  "content_type": "application/json",
+  "body": {
+   "ok": false,
+   "error": "position_open",
+   "positions": [
+    {
+     "attribution": "fixture-agent",
+     "market": "BTC-PERP-TEST",
+     "qty": "0.01"
+    }
+   ],
+   "stops_cancelled": 0
+  }
+ }
+}

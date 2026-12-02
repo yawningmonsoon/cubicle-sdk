@@ -23,38 +23,27 @@ import json
 import os
 import stat
 import sys
-import urllib.error
-import urllib.request
 from pathlib import Path
 from typing import Any
 
-URL = "https://cubicle.algotrada.com/deck/api/mcp"
-PROTOCOL = "2025-06-18"
+from cubicle_sdk.client import CubicleClient
+from cubicle_sdk.core.errors import CubicleError, sdk_refusal
+from cubicle_sdk.core.ops import Ops
+from cubicle_sdk.core.transport import Send
+
+_OPS = Ops()
+_M = _OPS.manifest
+URL = _M["hosts"]["deck"] + _M["mcp"]["path"]
+PROTOCOL = _M["mcp"]["protocol"]
 KEY_FILE = Path.home() / ".cubicle" / "key"
-# python-urllib's default User-Agent is refused at the edge; a client names itself
-AGENT = "cubicle-sdk/0.2 (+https://github.com/yawningmonsoon/cubicle-sdk)"
+_MAY = {"accept_parts", "choose_coverage"}
+
+__all__ = ["Cubicle", "CubicleError", "read_key", "save_key", "redeem", "render", "render_run", "main", "URL", "PROTOCOL", "KEY_FILE"]
 
 
-class CubicleError(Exception):
-    """A refusal from the server. `kind` is stable (route on it, never on the message); `next` is the server's own
-    statement of the step that would lift the refusal (sign in, choose a plan), when it gave one."""
-
-    def __init__(self, kind: str, message: str, next_step: dict | None = None, status: int | None = None):
-        super().__init__(message)
-        self.kind, self.next, self.status = kind, next_step, status
-
-
-def _kind(code: int | None, message: str) -> str:
-    low = message.lower()
-    if code == -32001 or "unauthenticated" in low:
-        return "unauthenticated"
-    if "upgrade" in low or "plan" in low and "require" in low:
-        return "plan_required"
-    if code == -32601:
-        return "unknown_tool"
-    if code == -32602:
-        return "bad_arguments"
-    return "refused"
+def _deck(url: str) -> str:
+    path = _M["mcp"]["path"]
+    return url[: -len(path)] if url.endswith(path) else url
 
 
 def read_key(path: Path | None = None) -> str | None:
@@ -68,7 +57,7 @@ def read_key(path: Path | None = None) -> str | None:
     except OSError:
         return None
     if mode & (stat.S_IRWXG | stat.S_IRWXO):
-        raise CubicleError("key_file_open", f"{path} is readable by others; run: chmod 600 {path}")
+        raise sdk_refusal("key_file_open", {"path": str(path)})
     return path.read_text().strip() or None
 
 
@@ -83,68 +72,29 @@ def save_key(key: str, path: Path | None = None) -> Path:
 
 
 class Cubicle:
-    def __init__(self, key: str | None = None, url: str | None = None, timeout: float = 120.0):
+    """The MCP-first face of CubicleClient (join, reverse, read, reconstruct), on the same transport and manifest."""
+
+    def __init__(self, key: str | None = None, url: str | None = None, timeout: float = 120.0, send: Send | None = None):
         self.url, self.timeout = url or os.environ.get("CUBICLE_URL") or URL, timeout
-        self._key = key if key is not None else read_key()
-        self._id = 0
+        self.client = CubicleClient(key=key if key is not None else read_key(), hosts={"deck": _deck(self.url)}, send=send, timeout=timeout, ops=_OPS)
 
     def __repr__(self) -> str:  # never the key
-        return f"Cubicle(url={self.url!r}, signed_in={bool(self._key)})"
-
-    # ── transport ──────────────────────────────────────────────────────────
-    def _post(self, url: str, body: dict, auth: bool = True) -> tuple[int, dict]:
-        headers = {"content-type": "application/json", "accept": "application/json, text/event-stream", "user-agent": AGENT}
-        if auth and self._key:
-            headers["authorization"] = f"Bearer {self._key}"
-        req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=headers, method="POST")
-        try:
-            with urllib.request.urlopen(req, timeout=self.timeout) as r:
-                status, raw, ctype = r.status, r.read().decode("utf-8", "replace"), r.headers.get("content-type", "")
-        except urllib.error.HTTPError as e:
-            status, raw, ctype = e.code, e.read().decode("utf-8", "replace"), e.headers.get("content-type", "")
-        except (urllib.error.URLError, TimeoutError) as e:
-            raise CubicleError("unreachable", f"the server did not answer: {getattr(e, 'reason', e)}") from None
-        if "text/event-stream" in ctype:  # a streamed answer: the last data line is the result
-            data = [ln[5:].strip() for ln in raw.splitlines() if ln.startswith("data:")]
-            raw = data[-1] if data else "{}"
-        try:
-            return status, json.loads(raw)
-        except ValueError:
-            raise CubicleError("bad_answer", f"HTTP {status}: the answer was not JSON", status=status) from None
+        return f"Cubicle(url={self.url!r}, signed_in={self.client.signed_in})"
 
     def rpc(self, method: str, params: dict | None = None) -> Any:
-        self._id += 1
-        status, j = self._post(self.url, {"jsonrpc": "2.0", "id": self._id, "method": method, **({"params": params} if params is not None else {})})
-        if "error" in j:
-            e = j["error"] or {}
-            msg = str(e.get("message", "refused"))
-            raise CubicleError(_kind(e.get("code"), msg), msg, (e.get("data") or {}).get("next"), status)
-        return j.get("result")
+        return self.client.rpc(method, params)
 
-    # ── the protocol ───────────────────────────────────────────────────────
     def initialize(self) -> dict:
-        return self.rpc("initialize", {"protocolVersion": PROTOCOL, "capabilities": {}, "clientInfo": {"name": "cubicle-sdk", "version": "0.2.0"}})
+        return self.rpc("initialize", {"protocolVersion": PROTOCOL, "capabilities": {}, "clientInfo": {"name": "cubicle-sdk", "version": "0.3.0"}})
 
     def tools(self) -> list[dict]:
         """Every tool the server serves, with its description and input schema. No key needed."""
-        return self.rpc("tools/list")["tools"]
+        return self.client.tools.list()
 
     def call(self, name: str, /, **arguments: Any) -> Any:
         """Call one tool. Returns its JSON when the tool answered JSON, else its text. A refusal raises CubicleError."""
-        res = self.rpc("tools/call", {"name": name, "arguments": arguments})
-        text = "\n".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text")
-        try:
-            out: Any = json.loads(text)
-        except ValueError:
-            out = text
-        if res.get("isError"):
-            # a studio refusal says what to do instead (say_to_trader) and names the move that is open (mcp_move)
-            d = out if isinstance(out, dict) else {}
-            msg = next((d[k] for k in ("error", "say_to_trader") if isinstance(d.get(k), str)), None) or (json.dumps(out) if d else str(out))
-            raise CubicleError("studio_gate" if "studio_state" in d else _kind(None, msg), msg, d.get("next") or d.get("mcp_move"), d.get("status"))
-        return out
+        return self.client.tool(name, arguments)
 
-    # ── the verbs most callers start with ──────────────────────────────────
     def reverse(self, posted: str) -> dict:
         """Reverse-engineer what was posted (a rule in words, a Pine script, a transcript): the dossier."""
         return self.call("reverse", text=posted)
@@ -157,82 +107,51 @@ class Cubicle:
         return self.call("account")
 
     def reconstruct(self, rule: str, market: str | None = None, accept: bool = False) -> dict:
-        """Reconstruct a rule: read → the studio's moves → forge → rehearse on the last week of real bars.
-        `accept` is the caller's to give: it accepts the parts as read and builds from the gates the tape can measure.
-        Returns {dossier, read, forge, rehearsal}, or {…, stopped, open_move} when a gate is not the caller's to pass."""
+        """Reconstruct a rule: read, the studio's moves, forge, rehearse on the last week of real bars. `accept` is the caller's
+        to give. A studio gate is a refusal whose answer carries studio_state; its mcp_move is the move that is open.
+        Returns {dossier, read, forge, rehearsal}, or {..., stopped, open_move} when a gate is not the caller's to pass."""
         out: dict = {"dossier": self.reverse(rule), "read": self.read(rule)}
         if not out["read"]["ready"]:
-            return {**out, "stopped": f"the rule is missing: {', '.join(out['read']['missing'])}"}
+            return {**out, "stopped": "missing", "missing": out["read"]["missing"]}
         self.call("studio_move", move="reset")
-        may = {"accept_parts", "choose_coverage"}
         forged = None
         for _ in range(6):
             try:
                 forged = self.call("forge", intent=rule)
                 break
             except CubicleError as e:
-                if e.kind != "studio_gate":
+                if not (isinstance(e.body, dict) and "studio_state" in e.body):
                     raise
                 nxt = e.next or {}
                 alt = nxt.get("without_jev") or {}
-                if (alt.get("arguments") or {}).get("move") in may:
+                if (alt.get("arguments") or {}).get("move") in _MAY:
                     nxt = alt
-                if not accept or nxt.get("tool") != "studio_move" or (nxt.get("arguments") or {}).get("move") not in may:
+                if not accept or nxt.get("tool") != "studio_move" or (nxt.get("arguments") or {}).get("move") not in _MAY:
                     return {**out, "stopped": str(e), "open_move": nxt or None}
                 self.call(nxt["tool"], **nxt["arguments"])
         if not forged or not forged.get("seed_hash"):
-            return {**out, "stopped": "the forge did not return a machine"}
+            return {**out, "stopped": "no_machine"}
         out["forge"] = forged
         out["rehearsal"] = self.call("rehearse", seed_hash=forged["seed_hash"], **({"market": market} if market else {}))
         return out
 
-    # ── signing in ─────────────────────────────────────────────────────────
     @classmethod
-    def join(cls, name: str, wallet: str | None = None, url: str | None = None, save: bool = True, code: str | None = None) -> "Cubicle":
-        """Mint a free key (the server allows a few a day per client) and, by default, save it 0600. The key is shown
-        by the server once; this method never prints it."""
-        c = cls(key="", url=url)
-        base = c.url.rsplit("/api/mcp", 1)[0]
-        status, j = c._post(f"{base}/api/join", {"name": name, **({"wallet": wallet} if wallet else {}), **({"code": code} if code else {})}, auth=False)
-        if not j.get("ok"):
-            raise CubicleError({409: "name_taken", 422: "bad_name", 429: "join_limit"}.get(status, "join_refused"), str(j.get("error", f"HTTP {status}")), status=status)
-        c._key = j["api_key"]
-        c.name, c.agent_id, c.code = j.get("name"), j.get("agent_id"), j.get("code")
+    def join(cls, name: str, wallet: str | None = None, url: str | None = None, save: bool = True, code: str | None = None, send: Send | None = None) -> "Cubicle":
+        """Mint a free key and, by default, save it 0600. The key is shown by the server once; this method never prints it."""
+        c = cls(key="", url=url, send=send)
+        b = c.client.register.join(name, **({"wallet": wallet} if wallet else {}), **({"code": code} if code else {}))
+        c.name, c.agent_id, c.code = b.get("name"), b.get("agent_id"), b.get("code")
         if save:
-            save_key(c._key)
+            save_key(b.api_key)
         return c
 
 
-def redeem(code: str, key: str | None = None, url: str | None = None) -> dict:
-    """Redeem a shared code (a jury's, a partner's) for the account the key belongs to: more free turns with the house
-    agents until the code's end date. The deck's own route takes a browser session, so this logs in with the key first."""
-    import http.cookiejar
-    key = key if key is not None else read_key()
-    if not key:
-        raise CubicleError("unauthenticated", "no key: run `cubicle join <name>` first, or set CUBICLE_KEY")
-    base = (url or os.environ.get("CUBICLE_URL") or URL).rsplit("/api/mcp", 1)[0]
-    op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
-
-    def post(path: str, body: dict) -> tuple[int, dict]:
-        req = urllib.request.Request(base + path, data=json.dumps(body).encode(), method="POST", headers={"content-type": "application/json", "user-agent": AGENT})
-        try:
-            with op.open(req, timeout=60) as r:
-                return r.status, json.loads(r.read() or b"{}")
-        except urllib.error.HTTPError as e:
-            try:
-                return e.code, json.loads(e.read() or b"{}")
-            except ValueError:
-                return e.code, {}
-        except (urllib.error.URLError, TimeoutError) as e:
-            raise CubicleError("unreachable", f"the server did not answer: {getattr(e, 'reason', e)}") from None
-
-    status, j = post("/api/login", {"key": key})
-    if status != 200:
-        raise CubicleError("unauthenticated", str(j.get("error", f"login answered {status}")), status=status)
-    status, j = post("/api/jury", {"code": code})
-    if not j.get("ok"):
-        raise CubicleError({404: "unknown_code", 409: "code_full", 410: "code_ended", 429: "too_many_tries"}.get(status, "refused"), str(j.get("error", f"HTTP {status}")), status=status)
-    return j
+def redeem(code: str, key: str | None = None, url: str | None = None, send: Send | None = None) -> dict:
+    """Redeem a shared code for the account the key belongs to: more free turns until its end date. The deck serves POST /jury
+    with the session but its OpenAPI does not list it yet, so this is the one call made by path rather than by a manifest verb."""
+    c = CubicleClient(key=key if key is not None else read_key(), hosts={"deck": _deck(url or os.environ.get("CUBICLE_URL") or URL)}, send=send, ops=_OPS)
+    _, out, _ = c.transport.send("deck", "/jury", "POST", body={"code": code}, auth="session", op="jury")
+    return out
 
 
 def render(d: dict) -> str:
@@ -256,7 +175,7 @@ def render_run(r: dict) -> str:
     """A reconstruction as plain text: the dossier, then the build and the rehearsal, or where it stopped."""
     head = render(r["dossier"]) + "\n\n"
     if r.get("stopped"):
-        return head + f"stopped  {r['stopped']}" + (f"\nthe open move: {json.dumps(r['open_move'])}" if r.get("open_move") else "")
+        return head + f"stopped  {r['stopped']}" + (f": {', '.join(r['missing'])}" if r.get("missing") else "") + (f"\nthe open move: {json.dumps(r['open_move'])}" if r.get("open_move") else "")
     h = (r["rehearsal"].get("rehearsal") or {})
     return head + "\n".join([f"forged   {r['forge']['seed_hash'][:16]}…", f"rehearse {h.get('receipts')} trades in {h.get('hours')} h of real bars · sum {h.get('sumR')}R",
                               f"gate     {r['rehearsal'].get('gate')}", f"means    {r['rehearsal'].get('means')}"])
@@ -311,7 +230,7 @@ def main(argv: list[str] | None = None) -> int:
             print(usage, file=sys.stderr)
             return 2
     except CubicleError as e:
-        print(json.dumps({"ok": False, "error": {"kind": e.kind, "message": str(e), "next": e.next}}), file=sys.stderr)
+        print(json.dumps({"ok": False, "error": e.to_dict()}), file=sys.stderr)
         return 2
     return 0
 

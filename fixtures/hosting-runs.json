@@ -1,0 +1,67 @@
+{
+ "id": "hosting-runs",
+ "recorded": "2026-12-02T10:04:36.988Z",
+ "request": {
+  "host": "deck",
+  "method": "GET",
+  "path": "/hosting/runs",
+  "query": {}
+ },
+ "response": {
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+   "ok": true,
+   "signed_in": false,
+   "as_of": 1796205813,
+   "rows": [],
+   "totals": {
+    "running": 0,
+    "fills": 0,
+    "followers": 0,
+    "volume": {
+     "usd": 0,
+     "parts": [],
+     "unread": []
+    },
+    "tvl": [
+     {
+      "venue": "Props CLOB",
+      "usd": 22200.5,
+      "vaults": 8
+     },
+     {
+      "venue": "Robinhood Chain vault",
+      "usd": 0.24,
+      "vaults": 3
+     },
+     {
+      "venue": "Robinhood Chain order book",
+      "usd": 0,
+      "vaults": 0
+     },
+     {
+      "venue": "Hyperliquid",
+      "usd": 0,
+      "vaults": 0
+     },
+     {
+      "venue": "Hyperliquid testnet",
+      "usd": 39.4,
+      "vaults": 1
+     },
+     {
+      "venue": "Kraken",
+      "usd": 0,
+      "vaults": 0
+     },
+     {
+      "venue": "MEXC",
+      "usd": 0,
+      "vaults": 0
+     }
+    ]
+   }
+  }
+ }
+}

@@ -21,7 +21,7 @@ try {
     if (a.includes("--json")) console.log(JSON.stringify(r));
     else {
       console.log(render(r.dossier), "\n");
-      if (r.stopped) { console.log(`stopped  ${r.stopped}${r.open_move ? `\nthe open move: ${JSON.stringify(r.open_move)}${a.includes("--accept") ? "" : "  (pass --accept to make it)"}` : ""}`); process.exitCode = 1; }
+      if (r.stopped) { console.log(`stopped  ${r.stopped}${r.missing ? `: ${r.missing.join(", ")}` : ""}${r.open_move ? `\nthe open move: ${JSON.stringify(r.open_move)}${a.includes("--accept") ? "" : "  (pass --accept to make it)"}` : ""}`); process.exitCode = 1; }
       else { const h = r.rehearsal?.rehearsal ?? {}; console.log(`forged   ${r.forge.seed_hash.slice(0, 16)}…\nrehearse ${h.receipts} trades in ${h.hours} h of real bars · sum ${h.sumR}R\ngate     ${r.rehearsal.gate}\nmeans    ${r.rehearsal.means}`); }
     }
   } else if (a[0] === "call" && a[1]) {
@@ -30,6 +30,6 @@ try {
   } else { console.error(USAGE); process.exitCode = 2; }
 } catch (e) {
   if (!(e instanceof CubicleError)) throw e;
-  console.error(JSON.stringify({ ok: false, error: { kind: e.kind, message: e.message, next: e.next } }));
+  console.error(JSON.stringify({ ok: false, error: e.toJSON() }));
   process.exitCode = 2;
 }

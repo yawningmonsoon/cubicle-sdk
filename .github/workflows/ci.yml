@@ -36,7 +36,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: the JavaScript client against a local stand-in server
-        run: cd js && node --test test.mjs
+      - name: the vendored manifests equal their pins, the generated types are current
+        run: node scripts/sync-manifest.mjs --check && node scripts/gen-ops.mjs --check
+      - name: the JavaScript client against recorded fixtures and a local stand-in server
+        run: node --test 'js/test/*.test.mjs'
       - name: the package holds exactly what it should
         run: cd js && npm pack --dry-run

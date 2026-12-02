@@ -1,0 +1,28 @@
+{
+ "id": "close-200",
+ "composed_from": "taifoon-orderbook crates/orderbook-warp/src/api/account_close.rs (763f0eb): closed, with the deck's additions from cubicle-deck app/api/agents/close/route.ts (6cc0d1d0)",
+ "request": {
+  "host": "deck",
+  "method": "POST",
+  "path": "/agents/close",
+  "query": {},
+  "body": {
+   "confirm": "fixture-agent"
+  }
+ },
+ "response": {
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+   "ok": true,
+   "principal": "fixture-agent",
+   "key_id": "k_fixture",
+   "orders_cancelled": 2,
+   "stops_cancelled": 1,
+   "closed": true,
+   "board_unlist": null,
+   "hosting_forget": null,
+   "next": "your key is revoked; a new account is one call, POST /deck/api/join"
+  }
+ }
+}

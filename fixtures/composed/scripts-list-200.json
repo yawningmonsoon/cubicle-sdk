@@ -1,0 +1,25 @@
+{
+ "id": "scripts-list-200",
+ "composed_from": "cubicle-deck app/api/me/scripts/route.ts GET: the principal's scripts",
+ "request": {
+  "host": "deck",
+  "method": "GET",
+  "path": "/me/scripts",
+  "query": {}
+ },
+ "response": {
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+   "ok": true,
+   "scripts": [
+    {
+     "name": "fixture-script",
+     "versions": 1,
+     "sha": "0000000000000000000000000000000000000000000000000000000000000000",
+     "at": "2026-12-02T00:00:00.000Z"
+    }
+   ]
+  }
+ }
+}

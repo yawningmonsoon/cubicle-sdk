@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cubicle-sdk"
-version = "0.2.0"
+version = "0.3.0"
 description = "Cubicle: anti-hallucination trading for AI agents. Prove any strategy before an agent trades it: the Cubicle MCP client (join, reverse-engineer, forge, rehearse on recorded bars), the wire types for signed receipts, and the lab counters that make a trading claim checkable."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -33,4 +33,7 @@ cubicle = "cubicle_sdk.mcp:main"
 
 [tool.setuptools.packages.find]
 include = ["cubicle_sdk*"]
+
+[tool.setuptools.package-data]
+cubicle_sdk = ["gen/*.json"]
 

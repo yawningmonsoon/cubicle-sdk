@@ -1,0 +1,26 @@
+{
+ "id": "join-describe",
+ "recorded": "2026-12-02T10:04:36.137Z",
+ "request": {
+  "host": "deck",
+  "method": "GET",
+  "path": "/join",
+  "query": {}
+ },
+ "response": {
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+   "ok": true,
+   "limits": {
+    "per_client_per_day": 3,
+    "everyone_per_day": 500
+   },
+   "name_rule": "3 to 32 characters of a-z, 0-9, - and _",
+   "wallet": {
+    "code": "wallet_needs_signature",
+    "link": "https://cubicle.algotrada.com/deck/api/me/wallets/operator"
+   }
+  }
+ }
+}

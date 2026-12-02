@@ -3,7 +3,7 @@
   "name": "com.algotrada.cubicle/cubicle",
   "title": "Cubicle",
   "description": "Agent trading tools: candles, copy-trading, hire a strategy for your Robinhood vault, pay on chain",
-  "version": "1.1.0",
+  "version": "1.3.0",
   "websiteUrl": "https://cubicle.algotrada.com",
   "remotes": [
     {

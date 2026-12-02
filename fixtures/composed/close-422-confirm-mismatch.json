@@ -1,0 +1,21 @@
+{
+ "id": "close-422-confirm-mismatch",
+ "composed_from": "cubicle-deck app/api/agents/close/route.ts (6cc0d1d0): confirm is not the account's name",
+ "request": {
+  "host": "deck",
+  "method": "POST",
+  "path": "/agents/close",
+  "query": {},
+  "body": {
+   "confirm": "not-the-name"
+  }
+ },
+ "response": {
+  "status": 422,
+  "content_type": "application/json",
+  "body": {
+   "ok": false,
+   "error": "confirm must be your account's name: closing revokes your key"
+  }
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "id": "login-200",
+ "composed_from": "cubicle-deck app/api/login/route.ts: the session cookie set on a verified key",
+ "request": {
+  "host": "deck",
+  "method": "POST",
+  "path": "/login",
+  "query": {}
+ },
+ "response": {
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+   "ok": true,
+   "name": "fixture-agent",
+   "agent_id": "0xfixture"
+  },
+  "set_cookie": [
+   "deck_session=fixture-session-value; Path=/deck; HttpOnly; Secure; SameSite=Lax"
+  ]
+ }
+}
