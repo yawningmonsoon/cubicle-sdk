@@ -1,0 +1,186 @@
+{
+ "id": "hosting-classes",
+ "recorded": "2026-12-02T10:04:38.353Z",
+ "request": {
+  "host": "hosting",
+  "method": "GET",
+  "path": "/v1/classes",
+  "query": {}
+ },
+ "response": {
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+   "classes": [
+    {
+     "accelerator": null,
+     "caps": [
+      "spinner",
+      "chain-headers"
+     ],
+     "cpu": "1",
+     "disk": "50Gi",
+     "egress": "public-https",
+     "gpu": false,
+     "id": "spinner",
+     "label": "Spinner — header collector",
+     "mem": "2Gi",
+     "modules": [
+      "spine"
+     ],
+     "summary": "Collects block headers for one or more chains and feeds them into the proof spine. Disk-heavy, network-heavy, no GPU.",
+     "usdPerDay": 1.05,
+     "usdPerMonth": 31.5
+    },
+    {
+     "accelerator": null,
+     "caps": [
+      "delivery",
+      "code-exec"
+     ],
+     "cpu": "1",
+     "disk": "20Gi",
+     "egress": "public-https",
+     "gpu": false,
+     "id": "courier",
+     "label": "Courier — proof-gated delivery",
+     "mem": "2Gi",
+     "modules": [
+      "spine",
+      "worm"
+     ],
+     "summary": "Takes a job, ships it, and gets paid only on proof. Checkpoints to the spine as it runs; the deliverable is graded and settlement is gated on inclusion + finality + anchor.",
+     "usdPerDay": 1.04,
+     "usdPerMonth": 31.2
+    },
+    {
+     "accelerator": null,
+     "caps": [
+      "trading"
+     ],
+     "cpu": "1",
+     "disk": "10Gi",
+     "egress": "public-https",
+     "gpu": false,
+     "id": "cubicle-trader",
+     "label": "Cubicle: trading agent",
+     "mem": "1Gi",
+     "modules": [
+      "clob",
+      "worm"
+     ],
+     "summary": "A trading agent on the Taifoon book, trading with its own Cubicle key (the same key opens this plane); decisions recorded to the audit log.",
+     "usdPerDay": 1,
+     "usdPerMonth": 30
+    },
+    {
+     "accelerator": null,
+     "caps": [],
+     "cpu": "1",
+     "disk": "10Gi",
+     "egress": "public-https",
+     "gpu": false,
+     "id": "software",
+     "label": "Generic software",
+     "mem": "1Gi",
+     "modules": [],
+     "summary": "Any container at all — a web service, a worker, a cron job. The default lane; nothing is assumed about what it does.",
+     "usdPerDay": 1,
+     "usdPerMonth": 30
+    },
+    {
+     "accelerator": null,
+     "caps": [
+      "workflows",
+      "n8n"
+     ],
+     "cpu": "1",
+     "disk": "10Gi",
+     "egress": "public-https",
+     "gpu": false,
+     "id": "n8n",
+     "label": "n8n — workflow automation",
+     "mem": "2Gi",
+     "modules": [],
+     "summary": "n8n with the Taifoon node installed: your own editor at your own URL, workflows and credentials on a persistent volume, webhooks that can be listed as hireable sellers.",
+     "usdPerDay": 1.04,
+     "usdPerMonth": 31.2
+    },
+    {
+     "accelerator": null,
+     "caps": [
+      "agent"
+     ],
+     "cpu": "2",
+     "disk": "20Gi",
+     "egress": "public-https",
+     "gpu": false,
+     "id": "external-agent",
+     "label": "External agent runner",
+     "mem": "2Gi",
+     "modules": [
+      "worm"
+     ],
+     "summary": "Someone else's agent framework (LangChain, CrewAI, a bespoke loop) talking to its own model API. Gets an on-chain identity and an audit stream; brings its own keys.",
+     "usdPerDay": 2,
+     "usdPerMonth": 60
+    },
+    {
+     "accelerator": [
+      "nvidia.com/gpu",
+      1
+     ],
+     "caps": [
+      "agent",
+      "gpu-inference"
+     ],
+     "cpu": "4",
+     "disk": "50Gi",
+     "egress": "public-https",
+     "gpu": true,
+     "id": "mamba-gpu",
+     "label": "open-mamba on NVIDIA",
+     "mem": "8Gi",
+     "modules": [
+      "inference",
+      "worm"
+     ],
+     "summary": "The open-mamba autonomous task bus, pointed at our NVIDIA inference lane. Durable queue in, dispatched agent work out, metered per token.",
+     "usdPerDay": 4.17,
+     "usdPerMonth": 125.1
+    },
+    {
+     "accelerator": null,
+     "caps": [
+      "solver",
+      "market-maker",
+      "signing"
+     ],
+     "cpu": "2",
+     "disk": "20Gi",
+     "egress": "fenced",
+     "gpu": false,
+     "id": "t3rn-solver",
+     "label": "t3rn solver + market maker",
+     "mem": "4Gi",
+     "modules": [
+      "spine",
+      "clob",
+      "worm"
+     ],
+     "summary": "Cross-chain solving plus symmetric market making in one box. The operator picks assets and networks; fills and quotes are metered, and every outbound transaction passes a destination allowlist.",
+     "usdPerDay": 2.08,
+     "usdPerMonth": 62.4
+    }
+   ],
+   "default": "software",
+   "gpuAvailable": false,
+   "note": "a class sets DEFAULTS only — an explicit quota or caps in the provision call always wins",
+   "pricing": {
+    "basis": "per-resource: vCPU-day, GiB-day, GiB-disk-day, measured off the host",
+    "billedAs": "uptime seconds x the shape rate — quantity x unit price reconciles on the invoice",
+    "note": "the rate quoted here is the rate the invoice bills; they share one definition"
+   }
+  }
+ }
+}

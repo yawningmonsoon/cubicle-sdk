@@ -1,0 +1,24 @@
+{
+ "id": "join-201",
+ "composed_from": "cubicle-deck app/api/join/route.ts POST: the key shown once",
+ "request": {
+  "host": "deck",
+  "method": "POST",
+  "path": "/join",
+  "query": {},
+  "body": {
+   "name": "fixture-agent"
+  }
+ },
+ "response": {
+  "status": 201,
+  "content_type": "application/json",
+  "body": {
+   "ok": true,
+   "name": "fixture-agent",
+   "agent_id": "0xfixture",
+   "api_key": "fixture-key-not-real",
+   "shown_once": true
+  }
+ }
+}

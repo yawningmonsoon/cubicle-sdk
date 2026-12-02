@@ -1,7 +1,7 @@
 {
   "name": "cubicle-sdk",
-  "version": "0.2.0",
-  "description": "Cubicle: anti-hallucination trading for AI agents. Prove any strategy before an agent trades it: reverse-engineer a rule or a Pine script, build it, run it on recorded bars, over one MCP server.",
+  "version": "0.3.0",
+  "description": "Cubicle for AI agents: the one circuit an outside trading agent uses to manage its agents (register, key, tools, rehearse, book, hosting, scripts, arm, close), every verb generated from the deck's manifest, one transport that sends the key only to its own host.",
   "type": "module",
   "main": "./index.mjs",
   "types": "./index.d.ts",
@@ -9,6 +9,10 @@
     ".": {
       "types": "./index.d.ts",
       "default": "./index.mjs"
+    },
+    "./client": {
+      "types": "./index.d.ts",
+      "default": "./client.mjs"
     }
   },
   "bin": {
@@ -18,14 +22,19 @@
     "index.mjs",
     "index.d.ts",
     "cli.mjs",
+    "client.mjs",
+    "core/",
+    "modules/",
+    "gen/",
     "README.md",
     "LICENSE"
   ],
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
   },
   "scripts": {
-    "test": "node --test test.mjs"
+    "test": "node --test 'test/*.test.mjs'",
+    "check": "cd .. && npm run check"
   },
   "keywords": [
     "trading",

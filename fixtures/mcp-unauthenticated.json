@@ -1,0 +1,50 @@
+{
+ "id": "mcp-unauthenticated",
+ "recorded": "2026-12-02T10:04:37.103Z",
+ "request": {
+  "host": "deck",
+  "method": "POST",
+  "path": "/mcp/studio",
+  "query": {},
+  "body": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "tools/call",
+   "params": {
+    "name": "account",
+    "arguments": {}
+   }
+  }
+ },
+ "response": {
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "error": {
+    "code": -32001,
+    "message": "unauthenticated: sign in: send a Cubicle key (your deck session) as the bearer: a free key: POST /deck/api/join",
+    "data": {
+     "next": {
+      "step": "key",
+      "who": "person",
+      "why": "the account tool acts as a Cubicle principal; a principal is minted once, by the person, never by this server",
+      "how": {
+       "kind": "url",
+       "url": "https://cubicle.algotrada.com/deck/join?from=mcp&tool=account",
+       "note": "mint a free key (3 a day per client), then add it to this MCP server as the bearer and call the tool again"
+      },
+      "api": {
+       "method": "POST",
+       "path": "/deck/api/join",
+       "body": {
+        "name": "<3 to 32 chars of a-z 0-9 - _>"
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

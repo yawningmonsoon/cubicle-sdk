@@ -1,0 +1,21 @@
+{
+ "id": "close-401-no-key",
+ "recorded": "2026-12-02T10:04:36.064Z",
+ "request": {
+  "host": "deck",
+  "method": "POST",
+  "path": "/agents/close",
+  "query": {},
+  "body": {
+   "confirm": "fixture"
+  }
+ },
+ "response": {
+  "status": 401,
+  "content_type": "application/json",
+  "body": {
+   "ok": false,
+   "error": "send your Cubicle key as Authorization: Bearer <key>: the book closes the account of the key it is sent"
+  }
+ }
+}

@@ -1,0 +1,257 @@
+{
+ "id": "book-markets",
+ "recorded": "2026-12-02T10:04:38.191Z",
+ "request": {
+  "host": "venue",
+  "method": "GET",
+  "path": "/book/v1/markets",
+  "query": {}
+ },
+ "response": {
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+   "markets": [
+    {
+     "market_id": "BLESS-PERP-TEST",
+     "asset": "BLESS",
+     "candle_source": "binance 1s from the USDⓈ-M perpetual (BLESSUSDT perpetual trades, USDT-quoted; Binance lists no BLESS spot pair), every timeframe rolled from it (live), rebuilt from the perpetual's trade archive from 2026-08-17; the venue's BLESS market is the paper perp BLESS-PERP-TEST",
+     "one_second": true,
+     "source": "binance",
+     "status": "open",
+     "t_open": 0,
+     "settlement": "paper",
+     "terms": {
+      "contract": "BLESS-PERP-TEST",
+      "tick_size": "0.000001",
+      "min_size": "1",
+      "min_notional": "5",
+      "max_position": null,
+      "enforced": true
+     },
+     "band_bps": 500,
+     "taker_band_x": [
+      "0.5",
+      "2"
+     ],
+     "band_reference": "BLESS"
+    },
+    {
+     "market_id": "BTC-PERP",
+     "asset": "BTC",
+     "candle_source": "binance 1s from the USDⓈ-M perpetual (BTCUSDT perpetual trades, USDT-quoted), every timeframe rolled from it (live), rebuilt from the perpetual's trade archive from 2026-08-17; Binance spot 1s archive 2025-01-01 to 2026-08-16 (each row names its source)",
+     "one_second": true,
+     "source": "binance",
+     "status": "open",
+     "t_open": 0,
+     "settlement": "vault",
+     "terms": {
+      "contract": "BTC-PERP",
+      "tick_size": "0.1",
+      "min_size": "0.001",
+      "min_notional": "100",
+      "max_position": "1000",
+      "enforced": true
+     },
+     "band_bps": 500,
+     "taker_band_x": [
+      "0.5",
+      "2"
+     ],
+     "band_reference": "BTC"
+    },
+    {
+     "market_id": "BTC-PERP-TEST",
+     "asset": "BTC",
+     "candle_source": "binance 1s from the USDⓈ-M perpetual (BTCUSDT perpetual trades, USDT-quoted), every timeframe rolled from it (live), rebuilt from the perpetual's trade archive from 2026-08-17; Binance spot 1s archive 2025-01-01 to 2026-08-16 (each row names its source)",
+     "one_second": true,
+     "source": "binance",
+     "status": "open",
+     "t_open": 0,
+     "twin_of": "BTC-PERP",
+     "settlement": "paper",
+     "terms": {
+      "contract": "BTC-PERP-TEST",
+      "tick_size": "0.1",
+      "min_size": "0.001",
+      "min_notional": "100",
+      "max_position": "1000",
+      "enforced": true
+     },
+     "band_bps": 500,
+     "taker_band_x": [
+      "0.5",
+      "2"
+     ],
+     "band_reference": "BTC"
+    },
+    {
+     "market_id": "ETH-PERP",
+     "asset": "ETH",
+     "candle_source": "binance 1s from the USDⓈ-M perpetual (ETHUSDT perpetual trades, USDT-quoted), every timeframe rolled from it (live), rebuilt from the perpetual's trade archive from 2026-08-17; Binance spot 1s archive 2025-01-01 to 2026-08-16 (each row names its source)",
+     "one_second": true,
+     "source": "binance",
+     "status": "open",
+     "t_open": 0,
+     "settlement": "vault",
+     "terms": {
+      "contract": "ETH-PERP",
+      "tick_size": "0.01",
+      "min_size": "0.001",
+      "min_notional": "20",
+      "max_position": "30000",
+      "enforced": true
+     },
+     "band_bps": 500,
+     "taker_band_x": [
+      "0.5",
+      "2"
+     ],
+     "band_reference": "ETH"
+    },
+    {
+     "market_id": "ETH-PERP-TEST",
+     "asset": "ETH",
+     "candle_source": "binance 1s from the USDⓈ-M perpetual (ETHUSDT perpetual trades, USDT-quoted), every timeframe rolled from it (live), rebuilt from the perpetual's trade archive from 2026-08-17; Binance spot 1s archive 2025-01-01 to 2026-08-16 (each row names its source)",
+     "one_second": true,
+     "source": "binance",
+     "status": "open",
+     "t_open": 0,
+     "twin_of": "ETH-PERP",
+     "settlement": "paper",
+     "terms": {
+      "contract": "ETH-PERP-TEST",
+      "tick_size": "0.01",
+      "min_size": "0.001",
+      "min_notional": "20",
+      "max_position": "30000",
+      "enforced": true
+     },
+     "band_bps": 500,
+     "taker_band_x": [
+      "0.5",
+      "2"
+     ],
+     "band_reference": "ETH"
+    },
+    {
+     "market_id": "ICP-PERP",
+     "asset": "ICP",
+     "candle_source": "binance+okx 1s (ICPUSDT on Binance and ICP-USDT on OKX, spot trades merged, both USDT-quoted, 0 bps apart), every timeframe rolled from it (2026-11-21: Binance alone left 32-62 % of 15 s bars flat, the tick is 5 bps of the price; Binance 1s alone from 2026-11-20, Kraken USD 1s and OHLC before, added 2026-10-24 for tICP)",
+     "one_second": true,
+     "source": "binance",
+     "status": "open",
+     "t_open": 0,
+     "settlement": "vault",
+     "terms": {
+      "contract": "ICP-PERP",
+      "tick_size": "0.001",
+      "min_size": "0.1",
+      "min_notional": "5",
+      "max_position": "100000",
+      "enforced": true
+     },
+     "band_bps": 500,
+     "taker_band_x": [
+      "0.5",
+      "2"
+     ],
+     "band_reference": "ICP"
+    },
+    {
+     "market_id": "ICP-PERP-TEST",
+     "asset": "ICP",
+     "candle_source": "binance+okx 1s (ICPUSDT on Binance and ICP-USDT on OKX, spot trades merged, both USDT-quoted, 0 bps apart), every timeframe rolled from it (2026-11-21: Binance alone left 32-62 % of 15 s bars flat, the tick is 5 bps of the price; Binance 1s alone from 2026-11-20, Kraken USD 1s and OHLC before, added 2026-10-24 for tICP)",
+     "one_second": true,
+     "source": "binance",
+     "status": "open",
+     "t_open": 0,
+     "twin_of": "ICP-PERP",
+     "settlement": "paper",
+     "terms": {
+      "contract": "ICP-PERP-TEST",
+      "tick_size": "0.001",
+      "min_size": "0.1",
+      "min_notional": "5",
+      "max_position": "100000",
+      "enforced": true
+     },
+     "band_bps": 500,
+     "taker_band_x": [
+      "0.5",
+      "2"
+     ],
+     "band_reference": "ICP"
+    },
+    {
+     "market_id": "SOL-PERP",
+     "asset": "SOL",
+     "candle_source": "binance 1s from the USDⓈ-M perpetual (SOLUSDT perpetual trades, USDT-quoted), every timeframe rolled from it (live), rebuilt from the perpetual's trade archive from 2026-08-17; Binance spot 1s archive 2025-01-01 to 2026-08-16 (each row names its source)",
+     "one_second": true,
+     "source": "binance",
+     "status": "open",
+     "t_open": 0,
+     "settlement": "vault",
+     "terms": {
+      "contract": "SOL-PERP",
+      "tick_size": "0.001",
+      "min_size": "0.01",
+      "min_notional": "5",
+      "max_position": "300000",
+      "enforced": true
+     },
+     "band_bps": 500,
+     "taker_band_x": [
+      "0.5",
+      "2"
+     ],
+     "band_reference": "SOL"
+    },
+    {
+     "market_id": "SOL-PERP-TEST",
+     "asset": "SOL",
+     "candle_source": "binance 1s from the USDⓈ-M perpetual (SOLUSDT perpetual trades, USDT-quoted), every timeframe rolled from it (live), rebuilt from the perpetual's trade archive from 2026-08-17; Binance spot 1s archive 2025-01-01 to 2026-08-16 (each row names its source)",
+     "one_second": true,
+     "source": "binance",
+     "status": "open",
+     "t_open": 0,
+     "twin_of": "SOL-PERP",
+     "settlement": "paper",
+     "terms": {
+      "contract": "SOL-PERP-TEST",
+      "tick_size": "0.001",
+      "min_size": "0.01",
+      "min_notional": "5",
+      "max_position": "300000",
+      "enforced": true
+     },
+     "band_bps": 500,
+     "taker_band_x": [
+      "0.5",
+      "2"
+     ],
+     "band_reference": "SOL"
+    },
+    {
+     "market_id": "ETH-USDG",
+     "kind": "spot",
+     "quote": "USDG",
+     "asset": "ETH",
+     "candle_source": "reference: kraken ETH/USD (venue fills too thin to chart)",
+     "one_second": true,
+     "source": "taifoon-spot",
+     "status": "open",
+     "t_open": 0,
+     "settlement": "vault",
+     "terms": null,
+     "band_bps": 500,
+     "taker_band_x": [
+      "0.5",
+      "2"
+     ],
+     "band_reference": "ETH"
+    }
+   ]
+  }
+ }
+}

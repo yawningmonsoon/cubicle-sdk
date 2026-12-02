@@ -1,4 +1,4 @@
-"""cubicle_sdk.mcp against a local stand-in server: the protocol shape, the refusals as kinds, and the key's handling.
+"""cubicle_sdk.mcp against a local stand-in server: the protocol shape, refusals by the server's code, and the key's handling.
 No network: the stand-in speaks the same JSON-RPC the production server does."""
 import io
 import json
@@ -93,13 +93,17 @@ def url():
 def test_tools_need_no_key_and_the_client_names_itself(url):
     SEEN.clear()
     assert [t["name"] for t in Cubicle(key="", url=url).tools()] == ["reverse"]
-    assert SEEN[-1]["auth"] is None and SEEN[-1]["ua"].startswith("cubicle-sdk/")
+    assert SEEN[-1]["auth"] is None and SEEN[-1]["ua"].startswith("cubicle-sdk-py/")
 
 
-def test_a_call_without_a_key_is_a_kind_with_the_servers_next_step(url):
+def test_a_keyed_tool_without_a_key_is_refused_before_the_wire_and_the_servers_refusal_carries_its_code(url):
+    n = len(SEEN)
     with pytest.raises(CubicleError) as e:
         Cubicle(key="", url=url).call("reverse", text="x")
-    assert e.value.kind == "unauthenticated" and e.value.next == {"step": "key"}
+    assert e.value.reason == "no_key" and len(SEEN) == n
+    with pytest.raises(CubicleError) as e:
+        Cubicle(key="", url=url).rpc("tools/call", {"name": "reverse", "arguments": {"text": "x"}})
+    assert e.value.rpc == -32001 and e.value.next == {"step": "key"} and e.value.code is None
 
 
 def test_reverse_returns_the_dossier_and_renders_it_in_full(url):
@@ -114,10 +118,13 @@ def test_a_tool_refusal_and_an_unknown_tool_are_errors_not_values(url):
     c = Cubicle(key=KEY, url=url)
     with pytest.raises(CubicleError) as e:
         c.call("forge", intent="x")
-    assert "accept_parts" in str(e.value) and e.value.kind == "studio_gate" and e.value.next["tool"] == "studio_move" and e.value.status == 409
+    assert "studio_state" in e.value.body and e.value.next["tool"] == "studio_move" and e.value.status == 409
     with pytest.raises(CubicleError) as e:
         c.call("nope", name="a tool argument may itself be called name")
-    assert e.value.kind == "unknown_tool"
+    assert e.value.reason == "not_in_manifest"
+    with pytest.raises(CubicleError) as e:
+        c.call("reverse", txt="x")
+    assert e.value.reason == "bad_arguments" and e.value.facts["unknown"] == ["txt"] and e.value.facts["missing"] == ["text"]
 
 
 def test_join_saves_the_key_0600_and_never_prints_it(url, tmp_path, monkeypatch):
@@ -131,7 +138,7 @@ def test_join_saves_the_key_0600_and_never_prints_it(url, tmp_path, monkeypatch)
     assert KEY not in repr(Cubicle(key=KEY, url=url))
     with redirect_stdout(out), redirect_stderr(err):
         assert mcp.main(["join", "taken"]) == 2
-    assert '"kind": "name_taken"' in err.getvalue()
+    assert json.loads(err.getvalue().strip().splitlines()[-1])["error"]["status"] == 409
 
 
 def test_a_key_file_others_can_read_is_refused(tmp_path, monkeypatch):
@@ -141,7 +148,7 @@ def test_a_key_file_others_can_read_is_refused(tmp_path, monkeypatch):
     os.chmod(p, 0o644)
     with pytest.raises(CubicleError) as e:
         mcp.read_key(p)
-    assert e.value.kind == "key_file_open"
+    assert e.value.reason == "key_file_open"
     os.chmod(p, 0o600)
     assert mcp.read_key(p) == KEY
     monkeypatch.setenv("CUBICLE_KEY", "from-env")
@@ -160,10 +167,10 @@ def test_a_shared_code_is_redeemed_at_join_or_later_by_logging_in_with_the_key(u
     assert mcp.redeem("JURY-OK")["until"] == "2026-12-06"
     with pytest.raises(CubicleError) as e:
         mcp.redeem("JURY-NO")
-    assert e.value.kind == "unknown_code"
+    assert e.value.status == 404 and e.value.code is None
     with pytest.raises(CubicleError) as e:
         mcp.redeem("JURY-OK", key="not-the-key")
-    assert e.value.kind == "unauthenticated"
+    assert e.value.status == 401 and e.value.op == "login"
 
 
 def test_reconstruct_follows_the_studios_moves_only_when_accept_is_given(url):
@@ -176,4 +183,4 @@ def test_reconstruct_follows_the_studios_moves_only_when_accept_is_given(url):
     assert len(r["forge"]["seed_hash"]) == 64 and r["rehearsal"]["rehearsal"]["receipts"] == 5
     assert "score_parts" not in MOVES, "a Jev score is never spent for the caller"
     assert "5 trades in 168 h" in mcp.render_run(r)
-    assert "missing: the trigger" in c.reconstruct("an incomplete rule")["stopped"]
+    assert c.reconstruct("an incomplete rule")["missing"] == ["the trigger"]

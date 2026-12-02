@@ -1,0 +1,18 @@
+{
+ "id": "meter-401-no-key",
+ "recorded": "2026-12-02T10:04:36.182Z",
+ "request": {
+  "host": "deck",
+  "method": "GET",
+  "path": "/meter",
+  "query": {}
+ },
+ "response": {
+  "status": 401,
+  "content_type": "application/json",
+  "body": {
+   "ok": false,
+   "error": "unauthenticated"
+  }
+ }
+}

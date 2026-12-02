@@ -1,0 +1,14 @@
+{
+  "name": "cubicle-sdk-repo",
+  "private": true,
+  "description": "The repo of cubicle-sdk: the npm package in js/, the PyPI package in cubicle_sdk/, the manifests they share and their checks.",
+  "scripts": {
+    "test": "node --test 'js/test/*.test.mjs'",
+    "gen": "node scripts/sync-manifest.mjs && node scripts/gen-ops.mjs",
+    "record": "node scripts/record-fixtures.mjs",
+    "check": "node scripts/sync-manifest.mjs --check && node scripts/gen-ops.mjs --check && npm test && python3 -m pytest tests -q && cd js && npm pack --dry-run --silent >/dev/null"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,4339 @@
+{
+ "schema": "taifoon.api.op_index.v1",
+ "source": "lang/cue/api-operations.cue",
+ "rows": [
+  {
+   "op": "GET /v1/root",
+   "op_id": null,
+   "method": "GET",
+   "name": "root",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/clock",
+   "op_id": null,
+   "method": "GET",
+   "name": "clock",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/clock/:chain",
+   "op_id": null,
+   "method": "GET",
+   "name": "clock/:chain",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/root/latest",
+   "op_id": null,
+   "method": "GET",
+   "name": "root/latest",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/root/chains",
+   "op_id": null,
+   "method": "GET",
+   "name": "root/chains",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/root/submissions",
+   "op_id": null,
+   "method": "GET",
+   "name": "root/submissions",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/root/proof/:chain/:block",
+   "op_id": null,
+   "method": "GET",
+   "name": "root/proof/:chain/:block",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/proof/tx/solana/:sig",
+   "op_id": null,
+   "method": "GET",
+   "name": "proof/tx/solana/:sig",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/proof/tx/:chain/:tx",
+   "op_id": null,
+   "method": "GET",
+   "name": "proof/tx/:chain/:tx",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/protocol/:protocol/order/:key",
+   "op_id": null,
+   "method": "GET",
+   "name": "protocol/:protocol/order/:key",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/protocol/:protocol/stuck",
+   "op_id": null,
+   "method": "GET",
+   "name": "protocol/:protocol/stuck",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/protocol/:protocol/paths",
+   "op_id": null,
+   "method": "GET",
+   "name": "protocol/:protocol/paths",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/protocol/:protocol/quote",
+   "op_id": null,
+   "method": "GET",
+   "name": "protocol/:protocol/quote",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/projects",
+   "op_id": null,
+   "method": "GET",
+   "name": "projects",
+   "auth": "optional-key"
+  },
+  {
+   "op": "POST /v1/projects",
+   "op_id": "projects.post",
+   "method": "POST",
+   "name": "projects",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/projects/lanes",
+   "op_id": null,
+   "method": "GET",
+   "name": "projects/lanes",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/projects/:id",
+   "op_id": null,
+   "method": "GET",
+   "name": "projects/:id",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/projects/:id",
+   "op_id": "projects.post_by_id",
+   "method": "POST",
+   "name": "projects/:id",
+   "auth": "key-or-operator"
+  },
+  {
+   "op": "GET /v1/ops/search",
+   "op_id": null,
+   "method": "GET",
+   "name": "ops/search",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/proof/verifiable/:chain",
+   "op_id": null,
+   "method": "GET",
+   "name": "proof/verifiable/:chain",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/proof/onchain/:chain/:id",
+   "op_id": null,
+   "method": "GET",
+   "name": "proof/onchain/:chain/:id",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/proof/blocks/:chain",
+   "op_id": null,
+   "method": "GET",
+   "name": "proof/blocks/:chain",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/protocols/proven",
+   "op_id": null,
+   "method": "GET",
+   "name": "protocols/proven",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/proof/log/:chain/:tx",
+   "op_id": null,
+   "method": "GET",
+   "name": "proof/log/:chain/:tx",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/proof/order/:protocol/:key",
+   "op_id": null,
+   "method": "GET",
+   "name": "proof/order/:protocol/:key",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/proof/transition/:protocol",
+   "op_id": null,
+   "method": "GET",
+   "name": "proof/transition/:protocol",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/chain/:chain/block/:id",
+   "op_id": null,
+   "method": "GET",
+   "name": "chain/:chain/block/:id",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/chain/:chain/tx/:hash",
+   "op_id": null,
+   "method": "GET",
+   "name": "chain/:chain/tx/:hash",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/chain/:chain/tx/:hash/receipt",
+   "op_id": null,
+   "method": "GET",
+   "name": "chain/:chain/tx/:hash/receipt",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/chain/:chain/logs",
+   "op_id": null,
+   "method": "GET",
+   "name": "chain/:chain/logs",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/chain/:chain/address/:addr/events",
+   "op_id": null,
+   "method": "GET",
+   "name": "chain/:chain/address/:addr/events",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/chain/:chain/address/:addr/txs",
+   "op_id": null,
+   "method": "GET",
+   "name": "chain/:chain/address/:addr/txs",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/chain/:chain/scans/:id",
+   "op_id": null,
+   "method": "GET",
+   "name": "chain/:chain/scans/:id",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/chain/:chain/scans/:id/stream",
+   "op_id": null,
+   "method": "GET",
+   "name": "chain/:chain/scans/:id/stream",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/transitions/:protocol",
+   "op_id": null,
+   "method": "GET",
+   "name": "transitions/:protocol",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/protocols/decoders",
+   "op_id": null,
+   "method": "GET",
+   "name": "protocols/decoders",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/protocols/register",
+   "op_id": null,
+   "method": "POST",
+   "name": "protocols/register",
+   "auth": "optional-key"
+  },
+  {
+   "op": "GET /v1/protocols/pending",
+   "op_id": null,
+   "method": "GET",
+   "name": "protocols/pending",
+   "auth": "key-or-operator"
+  },
+  {
+   "op": "POST /v1/protocols/:id/approve",
+   "op_id": null,
+   "method": "POST",
+   "name": "protocols/:id/approve",
+   "auth": "key-or-operator"
+  },
+  {
+   "op": "POST /v1/protocols/:id/reject",
+   "op_id": null,
+   "method": "POST",
+   "name": "protocols/:id/reject",
+   "auth": "key-or-operator"
+  },
+  {
+   "op": "GET /v1/chains",
+   "op_id": null,
+   "method": "GET",
+   "name": "chains",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/rpc",
+   "op_id": null,
+   "method": "GET",
+   "name": "rpc",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/rpc/:chain",
+   "op_id": null,
+   "method": "GET",
+   "name": "rpc/:chain",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/gas",
+   "op_id": null,
+   "method": "GET",
+   "name": "gas",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/gas/:chain",
+   "op_id": null,
+   "method": "GET",
+   "name": "gas/:chain",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/gas/:chain/quote",
+   "op_id": null,
+   "method": "GET",
+   "name": "gas/:chain/quote",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/protocols",
+   "op_id": null,
+   "method": "GET",
+   "name": "protocols",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/pipe/stream",
+   "op_id": null,
+   "method": "GET",
+   "name": "pipe/stream",
+   "auth": "optional-key"
+  },
+  {
+   "op": "POST /v1/pipe/send",
+   "op_id": null,
+   "method": "POST",
+   "name": "pipe/send",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/pipe/inbox/:who",
+   "op_id": null,
+   "method": "GET",
+   "name": "pipe/inbox/:who",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/pipe/ack",
+   "op_id": null,
+   "method": "POST",
+   "name": "pipe/ack",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/pipe/keys",
+   "op_id": "pipe.keys.post",
+   "method": "POST",
+   "name": "pipe/keys",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/pipe/keys/:who",
+   "op_id": null,
+   "method": "GET",
+   "name": "pipe/keys/:who",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/pipe/status/:id",
+   "op_id": null,
+   "method": "GET",
+   "name": "pipe/status/:id",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/pipe/lost",
+   "op_id": null,
+   "method": "GET",
+   "name": "pipe/lost",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/pipe/dead",
+   "op_id": null,
+   "method": "GET",
+   "name": "pipe/dead",
+   "auth": "key-or-operator"
+  },
+  {
+   "op": "GET /v1/pipe/batches",
+   "op_id": null,
+   "method": "GET",
+   "name": "pipe/batches",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/pipe/twigster",
+   "op_id": null,
+   "method": "GET",
+   "name": "pipe/twigster",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/pipe/twigster/certs/:ref",
+   "op_id": null,
+   "method": "GET",
+   "name": "pipe/twigster/certs/:ref",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/pipe/turbine",
+   "op_id": null,
+   "method": "GET",
+   "name": "pipe/turbine",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/pipe/turbine/certs/:ref",
+   "op_id": null,
+   "method": "GET",
+   "name": "pipe/turbine/certs/:ref",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/lambda/catalog",
+   "op_id": null,
+   "method": "GET",
+   "name": "lambda/catalog",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/lambda/components",
+   "op_id": null,
+   "method": "GET",
+   "name": "lambda/components",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/lambda/golden",
+   "op_id": null,
+   "method": "GET",
+   "name": "lambda/golden",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/lambda/flows",
+   "op_id": null,
+   "method": "GET",
+   "name": "lambda/flows",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/pipe/dropped",
+   "op_id": null,
+   "method": "GET",
+   "name": "pipe/dropped",
+   "auth": "key-or-operator"
+  },
+  {
+   "op": "GET /v1/commerce",
+   "op_id": null,
+   "method": "GET",
+   "name": "commerce",
+   "auth": "key-or-operator"
+  },
+  {
+   "op": "GET /v1/pipe/twigs",
+   "op_id": null,
+   "method": "GET",
+   "name": "pipe/twigs",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/pipe/twigs/:actor",
+   "op_id": null,
+   "method": "GET",
+   "name": "pipe/twigs/:actor",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/pipe/twigs/:actor/proof/:twig",
+   "op_id": null,
+   "method": "GET",
+   "name": "pipe/twigs/:actor/proof/:twig",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/pipe/bench",
+   "op_id": null,
+   "method": "GET",
+   "name": "pipe/bench",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/pipe/queues",
+   "op_id": null,
+   "method": "GET",
+   "name": "pipe/queues",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/pipe/queues/detail",
+   "op_id": null,
+   "method": "GET",
+   "name": "pipe/queues/detail",
+   "auth": "key-or-operator"
+  },
+  {
+   "op": "GET /v1/pipe/claimable",
+   "op_id": null,
+   "method": "GET",
+   "name": "pipe/claimable",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/pipe/settled",
+   "op_id": null,
+   "method": "POST",
+   "name": "pipe/settled",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/pipe/stats",
+   "op_id": null,
+   "method": "GET",
+   "name": "pipe/stats",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/pipe/volume",
+   "op_id": null,
+   "method": "GET",
+   "name": "pipe/volume",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/compare",
+   "op_id": null,
+   "method": "POST",
+   "name": "compare",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/transfer/plan",
+   "op_id": null,
+   "method": "POST",
+   "name": "transfer/plan",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/bridge/plan",
+   "op_id": null,
+   "method": "POST",
+   "name": "bridge/plan",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/transfer/:chain/:tx",
+   "op_id": null,
+   "method": "GET",
+   "name": "transfer/:chain/:tx",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/transfers",
+   "op_id": null,
+   "method": "GET",
+   "name": "transfers",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/transfer/watch/:chain/:tx",
+   "op_id": null,
+   "method": "GET",
+   "name": "transfer/watch/:chain/:tx",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/openapi.json",
+   "op_id": null,
+   "method": "GET",
+   "name": "openapi.json",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/openapi/index.json",
+   "op_id": null,
+   "method": "GET",
+   "name": "openapi/index.json",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/agents/jobs",
+   "op_id": null,
+   "method": "GET",
+   "name": "agents/jobs",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/agents/providers",
+   "op_id": null,
+   "method": "GET",
+   "name": "agents/providers",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/agents/profiles",
+   "op_id": null,
+   "method": "GET",
+   "name": "agents/profiles",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/agents/:seller/profile",
+   "op_id": null,
+   "method": "GET",
+   "name": "agents/:seller/profile",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/agents/:seller/findings",
+   "op_id": null,
+   "method": "GET",
+   "name": "agents/:seller/findings",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/agents/:seller/assurance",
+   "op_id": null,
+   "method": "GET",
+   "name": "agents/:seller/assurance",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/agents/:id/listings/suggest",
+   "op_id": null,
+   "method": "GET",
+   "name": "agents/:id/listings/suggest",
+   "auth": "optional-key"
+  },
+  {
+   "op": "GET /v1/tree/search",
+   "op_id": null,
+   "method": "GET",
+   "name": "tree/search",
+   "auth": "optional-key"
+  },
+  {
+   "op": "POST /v1/tree/outlets",
+   "op_id": null,
+   "method": "POST",
+   "name": "tree/outlets",
+   "auth": "optional-key"
+  },
+  {
+   "op": "GET /v1/tree/leaf",
+   "op_id": null,
+   "method": "GET",
+   "name": "tree/leaf",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/tree/spotlight",
+   "op_id": null,
+   "method": "GET",
+   "name": "tree/spotlight",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/venues",
+   "op_id": null,
+   "method": "GET",
+   "name": "venues",
+   "auth": "optional-key"
+  },
+  {
+   "op": "GET /v1/prices",
+   "op_id": null,
+   "method": "GET",
+   "name": "prices",
+   "auth": "optional-key"
+  },
+  {
+   "op": "GET /v1/prices/cheapest",
+   "op_id": null,
+   "method": "GET",
+   "name": "prices/cheapest",
+   "auth": "optional-key"
+  },
+  {
+   "op": "GET /v1/venues/compare",
+   "op_id": null,
+   "method": "GET",
+   "name": "venues/compare",
+   "auth": "optional-key"
+  },
+  {
+   "op": "GET /v1/resale",
+   "op_id": null,
+   "method": "GET",
+   "name": "resale",
+   "auth": "optional-key"
+  },
+  {
+   "op": "POST /v1/chat/completions",
+   "op_id": null,
+   "method": "POST",
+   "name": "chat/completions",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/chat/completions",
+   "op_id": "chat.completions.terms",
+   "method": "GET",
+   "name": "chat/completions",
+   "auth": "optional-key"
+  },
+  {
+   "op": "POST /v1/chat/completions/:model",
+   "op_id": null,
+   "method": "POST",
+   "name": "chat/completions/:model",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/chat/completions/:model",
+   "op_id": "chat.completions.model.terms",
+   "method": "GET",
+   "name": "chat/completions/:model",
+   "auth": "optional-key"
+  },
+  {
+   "op": "POST /v1/messages",
+   "op_id": null,
+   "method": "POST",
+   "name": "messages",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/models",
+   "op_id": null,
+   "method": "GET",
+   "name": "models",
+   "auth": "optional-key"
+  },
+  {
+   "op": "GET /v1/cloud",
+   "op_id": null,
+   "method": "GET",
+   "name": "cloud",
+   "auth": "optional-key"
+  },
+  {
+   "op": "GET /v1/models/verify",
+   "op_id": null,
+   "method": "GET",
+   "name": "models/verify",
+   "auth": "optional-key"
+  },
+  {
+   "op": "GET /v1/venues/:id",
+   "op_id": null,
+   "method": "GET",
+   "name": "venues/:id",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/agents/cards",
+   "op_id": null,
+   "method": "GET",
+   "name": "agents/cards",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/match",
+   "op_id": null,
+   "method": "POST",
+   "name": "match",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/match/search",
+   "op_id": null,
+   "method": "GET",
+   "name": "match/search",
+   "auth": "optional-key"
+  },
+  {
+   "op": "GET /v1/match/offers",
+   "op_id": null,
+   "method": "GET",
+   "name": "match/offers",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/match/demands",
+   "op_id": null,
+   "method": "GET",
+   "name": "match/demands",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/match/claim",
+   "op_id": null,
+   "method": "POST",
+   "name": "match/claim",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/vault/policy",
+   "op_id": null,
+   "method": "GET",
+   "name": "vault/policy",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/vault/policy",
+   "op_id": "vault.policy.post",
+   "method": "POST",
+   "name": "vault/policy",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/sign/status",
+   "op_id": null,
+   "method": "GET",
+   "name": "sign/status",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/vault/arm",
+   "op_id": null,
+   "method": "GET",
+   "name": "vault/arm",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/vault/arm",
+   "op_id": "vault.arm.post",
+   "method": "POST",
+   "name": "vault/arm",
+   "auth": "owner-signature"
+  },
+  {
+   "op": "GET /v1/vault/custody-standing",
+   "op_id": null,
+   "method": "GET",
+   "name": "vault/custody-standing",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/vault/owner",
+   "op_id": null,
+   "method": "GET",
+   "name": "vault/owner",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/vault/owner",
+   "op_id": "vault.owner.post",
+   "method": "POST",
+   "name": "vault/owner",
+   "auth": "owner-signature"
+  },
+  {
+   "op": "GET /v1/vault/setup",
+   "op_id": null,
+   "method": "GET",
+   "name": "vault/setup",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/vault/setup",
+   "op_id": "vault.setup.post",
+   "method": "POST",
+   "name": "vault/setup",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/vault/receipt",
+   "op_id": null,
+   "method": "POST",
+   "name": "vault/receipt",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/vault/receipts",
+   "op_id": null,
+   "method": "GET",
+   "name": "vault/receipts",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/mandate",
+   "op_id": "mandate.post",
+   "method": "POST",
+   "name": "mandate",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/mandate/:id",
+   "op_id": null,
+   "method": "GET",
+   "name": "mandate/:id",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/mandate/:id/revoke",
+   "op_id": "mandate.revoke",
+   "method": "POST",
+   "name": "mandate/:id/revoke",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/mandate/pay",
+   "op_id": "mandate.pay",
+   "method": "POST",
+   "name": "mandate/pay",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/mandate/:id/receipts",
+   "op_id": null,
+   "method": "GET",
+   "name": "mandate/:id/receipts",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/attest/hire",
+   "op_id": null,
+   "method": "POST",
+   "name": "attest/hire",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/n8n/catalog",
+   "op_id": null,
+   "method": "GET",
+   "name": "n8n/catalog",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/n8n/demand",
+   "op_id": null,
+   "method": "GET",
+   "name": "n8n/demand",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/n8n/templates",
+   "op_id": null,
+   "method": "GET",
+   "name": "n8n/templates",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/channels",
+   "op_id": null,
+   "method": "GET",
+   "name": "channels",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/channels",
+   "op_id": "channels.post",
+   "method": "POST",
+   "name": "channels",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/n8n/usage",
+   "op_id": "n8n.usage.post",
+   "method": "POST",
+   "name": "n8n/usage",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/n8n/usage",
+   "op_id": null,
+   "method": "GET",
+   "name": "n8n/usage",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/ecosystems",
+   "op_id": null,
+   "method": "GET",
+   "name": "ecosystems",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/landscape",
+   "op_id": null,
+   "method": "GET",
+   "name": "landscape",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/landscape/funnel/history",
+   "op_id": null,
+   "method": "GET",
+   "name": "landscape/funnel/history",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/landscape/phases",
+   "op_id": null,
+   "method": "GET",
+   "name": "landscape/phases",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/landscape/wire",
+   "op_id": null,
+   "method": "GET",
+   "name": "landscape/wire",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/agents/named",
+   "op_id": null,
+   "method": "GET",
+   "name": "agents/named",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/agents/identity",
+   "op_id": null,
+   "method": "GET",
+   "name": "agents/identity",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/agents/card/:chain/:id",
+   "op_id": null,
+   "method": "GET",
+   "name": "agents/card/:chain/:id",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/agents/:chain/:agentId/readiness",
+   "op_id": null,
+   "method": "GET",
+   "name": "agents/:chain/:agentId/readiness",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/agents/probe",
+   "op_id": null,
+   "method": "POST",
+   "name": "agents/probe",
+   "auth": "optional-key"
+  },
+  {
+   "op": "GET /v1/agents/readiness/summary",
+   "op_id": null,
+   "method": "GET",
+   "name": "agents/readiness/summary",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/classes/:class/agents",
+   "op_id": null,
+   "method": "GET",
+   "name": "classes/:class/agents",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/classes/:class/pool",
+   "op_id": null,
+   "method": "GET",
+   "name": "classes/:class/pool",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/classes/:class/pool/message",
+   "op_id": null,
+   "method": "POST",
+   "name": "classes/:class/pool/message",
+   "auth": "optional-key"
+  },
+  {
+   "op": "GET /v1/hooks",
+   "op_id": null,
+   "method": "GET",
+   "name": "hooks",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/hooks",
+   "op_id": "hooks.post",
+   "method": "POST",
+   "name": "hooks",
+   "auth": "key-or-operator"
+  },
+  {
+   "op": "GET /v1/hooks/work",
+   "op_id": null,
+   "method": "GET",
+   "name": "hooks/work",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/agents/hireable",
+   "op_id": null,
+   "method": "GET",
+   "name": "agents/hireable",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/sellers",
+   "op_id": null,
+   "method": "GET",
+   "name": "sellers",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/catalog",
+   "op_id": null,
+   "method": "GET",
+   "name": "catalog",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/catalog/:id",
+   "op_id": null,
+   "method": "GET",
+   "name": "catalog/:id",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/listings",
+   "op_id": null,
+   "method": "GET",
+   "name": "listings",
+   "auth": "optional-operator"
+  },
+  {
+   "op": "GET /v1/listed",
+   "op_id": null,
+   "method": "GET",
+   "name": "listed",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/listings/popularity",
+   "op_id": null,
+   "method": "GET",
+   "name": "listings/popularity",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/listed/track",
+   "op_id": null,
+   "method": "GET",
+   "name": "listed/track",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/listings/:id",
+   "op_id": null,
+   "method": "GET",
+   "name": "listings/:id",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/listings/claim",
+   "op_id": null,
+   "method": "POST",
+   "name": "listings/claim",
+   "auth": "optional-key"
+  },
+  {
+   "op": "POST /v1/listings/:id/verify",
+   "op_id": null,
+   "method": "POST",
+   "name": "listings/:id/verify",
+   "auth": "optional-key"
+  },
+  {
+   "op": "GET /v1/listings/:id/venues",
+   "op_id": null,
+   "method": "GET",
+   "name": "listings/:id/venues",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/listings/:id/venues",
+   "op_id": "listings.venues.post",
+   "method": "POST",
+   "name": "listings/:id/venues",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/listings/:id/footprint",
+   "op_id": null,
+   "method": "GET",
+   "name": "listings/:id/footprint",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/ratings",
+   "op_id": null,
+   "method": "GET",
+   "name": "ratings",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/ratings",
+   "op_id": "ratings.post",
+   "method": "POST",
+   "name": "ratings",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/listings/:id/adoption-code",
+   "op_id": null,
+   "method": "POST",
+   "name": "listings/:id/adoption-code",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/list",
+   "op_id": "list.post",
+   "method": "POST",
+   "name": "list",
+   "auth": "key-or-operator"
+  },
+  {
+   "op": "GET /v1/list/holder",
+   "op_id": null,
+   "method": "GET",
+   "name": "list/holder",
+   "auth": "key-or-operator"
+  },
+  {
+   "op": "GET /v1/list/listed",
+   "op_id": null,
+   "method": "GET",
+   "name": "list/listed",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/sell/calls",
+   "op_id": null,
+   "method": "GET",
+   "name": "sell/calls",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/list/:id",
+   "op_id": null,
+   "method": "GET",
+   "name": "list/:id",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/list/:id/near-claim",
+   "op_id": null,
+   "method": "POST",
+   "name": "list/:id/near-claim",
+   "auth": "key-or-operator"
+  },
+  {
+   "op": "GET /v1/autonomy",
+   "op_id": null,
+   "method": "GET",
+   "name": "autonomy",
+   "auth": "key-or-operator"
+  },
+  {
+   "op": "POST /v1/autonomy",
+   "op_id": "autonomy.post",
+   "method": "POST",
+   "name": "autonomy",
+   "auth": "key-or-operator"
+  },
+  {
+   "op": "GET /v1/autonomy/:holder",
+   "op_id": null,
+   "method": "GET",
+   "name": "autonomy/:holder",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/adoptions/preview",
+   "op_id": null,
+   "method": "GET",
+   "name": "adoptions/preview",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/adoptions",
+   "op_id": null,
+   "method": "POST",
+   "name": "adoptions",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/listings/:id/probe",
+   "op_id": null,
+   "method": "POST",
+   "name": "listings/:id/probe",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/listings/:id/signal",
+   "op_id": null,
+   "method": "POST",
+   "name": "listings/:id/signal",
+   "auth": "key-or-operator"
+  },
+  {
+   "op": "POST /v1/listings/discover",
+   "op_id": null,
+   "method": "POST",
+   "name": "listings/discover",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/agent-listings",
+   "op_id": "agent_listings.post",
+   "method": "POST",
+   "name": "agent-listings",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/agent-listings/hand-on",
+   "op_id": "agent_listings.hand_on_take",
+   "method": "POST",
+   "name": "agent-listings/hand-on",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/agent-listings/:id",
+   "op_id": null,
+   "method": "GET",
+   "name": "agent-listings/:id",
+   "auth": "optional-key"
+  },
+  {
+   "op": "POST /v1/agent-listings/:id",
+   "op_id": "agent_listings.post_by_id",
+   "method": "POST",
+   "name": "agent-listings/:id",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/agent-listings/:id/publish",
+   "op_id": null,
+   "method": "POST",
+   "name": "agent-listings/:id/publish",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/agent-listings/:id/resume",
+   "op_id": null,
+   "method": "POST",
+   "name": "agent-listings/:id/resume",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/agent-listings/:id/secret",
+   "op_id": null,
+   "method": "POST",
+   "name": "agent-listings/:id/secret",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/agent-listings/:id/hand-on",
+   "op_id": null,
+   "method": "POST",
+   "name": "agent-listings/:id/hand-on",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/agent-listings/:id/card",
+   "op_id": null,
+   "method": "GET",
+   "name": "agent-listings/:id/card",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/agent-listings/:id/payee",
+   "op_id": null,
+   "method": "GET",
+   "name": "agent-listings/:id/payee",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/agent-listings/:id/payee",
+   "op_id": "agent_listings.payee.post",
+   "method": "POST",
+   "name": "agent-listings/:id/payee",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/payee-registrations",
+   "op_id": null,
+   "method": "GET",
+   "name": "payee-registrations",
+   "auth": "operator"
+  },
+  {
+   "op": "POST /v1/claims/custody",
+   "op_id": null,
+   "method": "POST",
+   "name": "claims/custody",
+   "auth": "optional-key"
+  },
+  {
+   "op": "GET /v1/explorer/jobs",
+   "op_id": null,
+   "method": "GET",
+   "name": "explorer/jobs",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/explorer/jobs/:id/decode",
+   "op_id": null,
+   "method": "GET",
+   "name": "explorer/jobs/:id/decode",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/explorer/resolve",
+   "op_id": null,
+   "method": "GET",
+   "name": "explorer/resolve",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/explorer/jobs/:id",
+   "op_id": null,
+   "method": "GET",
+   "name": "explorer/jobs/:id",
+   "auth": "key-or-operator"
+  },
+  {
+   "op": "GET /v1/agents/:chain/:agentId/enrich",
+   "op_id": null,
+   "method": "GET",
+   "name": "agents/:chain/:agentId/enrich",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/agents/:chain/:agentId/enrich",
+   "op_id": "agents.enrich.post",
+   "method": "POST",
+   "name": "agents/:chain/:agentId/enrich",
+   "auth": "owner-signature"
+  },
+  {
+   "op": "GET /v1/names",
+   "op_id": null,
+   "method": "GET",
+   "name": "names",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/jobs/tasks",
+   "op_id": null,
+   "method": "GET",
+   "name": "jobs/tasks",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/directory",
+   "op_id": null,
+   "method": "GET",
+   "name": "directory",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/scan",
+   "op_id": null,
+   "method": "GET",
+   "name": "scan",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/standards",
+   "op_id": null,
+   "method": "GET",
+   "name": "standards",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/protocols/agents",
+   "op_id": null,
+   "method": "GET",
+   "name": "protocols/agents",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/pools",
+   "op_id": null,
+   "method": "GET",
+   "name": "pools",
+   "auth": "optional-operator"
+  },
+  {
+   "op": "POST /v1/pools/quote",
+   "op_id": null,
+   "method": "POST",
+   "name": "pools/quote",
+   "auth": "optional-operator"
+  },
+  {
+   "op": "GET /v1/pools/state",
+   "op_id": null,
+   "method": "GET",
+   "name": "pools/state",
+   "auth": "optional-operator"
+  },
+  {
+   "op": "GET /v1/pools/networks",
+   "op_id": null,
+   "method": "GET",
+   "name": "pools/networks",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/pools/open",
+   "op_id": "pools.open.post",
+   "method": "POST",
+   "name": "pools/open",
+   "auth": "optional-operator"
+  },
+  {
+   "op": "GET /v1/pools/status",
+   "op_id": null,
+   "method": "GET",
+   "name": "pools/status",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/partners",
+   "op_id": null,
+   "method": "GET",
+   "name": "partners",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/partners/plan",
+   "op_id": null,
+   "method": "POST",
+   "name": "partners/plan",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/partners/:ns",
+   "op_id": null,
+   "method": "GET",
+   "name": "partners/:ns",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/partners/:ns/members/:member",
+   "op_id": null,
+   "method": "GET",
+   "name": "partners/:ns/members/:member",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/pools/positions",
+   "op_id": null,
+   "method": "GET",
+   "name": "pools/positions",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/pools/vault",
+   "op_id": null,
+   "method": "POST",
+   "name": "pools/vault",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/pools/open/:chain/:tx",
+   "op_id": null,
+   "method": "GET",
+   "name": "pools/open/:chain/:tx",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/exchanges/edge",
+   "op_id": null,
+   "method": "POST",
+   "name": "exchanges/edge",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/vaults/obs",
+   "op_id": null,
+   "method": "GET",
+   "name": "vaults/obs",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/vaults/readiness",
+   "op_id": null,
+   "method": "GET",
+   "name": "vaults/readiness",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/vaults/:id/extensions",
+   "op_id": null,
+   "method": "GET",
+   "name": "vaults/:id/extensions",
+   "auth": "key-or-operator"
+  },
+  {
+   "op": "POST /v1/vaults/:id/extensions",
+   "op_id": "vaults.extensions.post",
+   "method": "POST",
+   "name": "vaults/:id/extensions",
+   "auth": "key-or-operator"
+  },
+  {
+   "op": "GET /v1/vaults/:id/reports",
+   "op_id": null,
+   "method": "GET",
+   "name": "vaults/:id/reports",
+   "auth": "key-or-operator"
+  },
+  {
+   "op": "POST /v1/genie/storage",
+   "op_id": "genie.storage.post",
+   "method": "POST",
+   "name": "genie/storage",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/genie/storage/:hash/proof",
+   "op_id": null,
+   "method": "GET",
+   "name": "genie/storage/:hash/proof",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/pipe/sink",
+   "op_id": "pipe.sink.post",
+   "method": "POST",
+   "name": "pipe/sink",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/pipe/sink",
+   "op_id": null,
+   "method": "GET",
+   "name": "pipe/sink",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/exchanges/auto",
+   "op_id": "exchanges.auto.post",
+   "method": "POST",
+   "name": "exchanges/auto",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/exchanges/auto",
+   "op_id": null,
+   "method": "GET",
+   "name": "exchanges/auto",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/exchanges",
+   "op_id": null,
+   "method": "GET",
+   "name": "exchanges",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/exchanges/:edge_id/call",
+   "op_id": null,
+   "method": "POST",
+   "name": "exchanges/:edge_id/call",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/exchanges/:edge_id/meter",
+   "op_id": null,
+   "method": "GET",
+   "name": "exchanges/:edge_id/meter",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/exchanges/:edge_id/agreement",
+   "op_id": null,
+   "method": "GET",
+   "name": "exchanges/:edge_id/agreement",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/chain/tx",
+   "op_id": null,
+   "method": "GET",
+   "name": "chain/tx",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/jev/records",
+   "op_id": null,
+   "method": "GET",
+   "name": "jev/records",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/jev/jobs",
+   "op_id": null,
+   "method": "GET",
+   "name": "jev/jobs",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/jev/grade",
+   "op_id": "jev.grade",
+   "method": "POST",
+   "name": "jev/grade",
+   "auth": "optional-key"
+  },
+  {
+   "op": "POST /v1/jev/record",
+   "op_id": "jev.record",
+   "method": "POST",
+   "name": "jev/record",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/jev/decisions/:id",
+   "op_id": null,
+   "method": "GET",
+   "name": "jev/decisions/:id",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/wallets/state",
+   "op_id": null,
+   "method": "GET",
+   "name": "wallets/state",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/pools/plan",
+   "op_id": null,
+   "method": "GET",
+   "name": "pools/plan",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/workflows",
+   "op_id": null,
+   "method": "GET",
+   "name": "workflows",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/workflows/:id",
+   "op_id": null,
+   "method": "GET",
+   "name": "workflows/:id",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/jobs",
+   "op_id": null,
+   "method": "GET",
+   "name": "jobs",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/agents/ledger",
+   "op_id": null,
+   "method": "GET",
+   "name": "agents/ledger",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/agents/market",
+   "op_id": null,
+   "method": "GET",
+   "name": "agents/market",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/agents/who/:address",
+   "op_id": null,
+   "method": "GET",
+   "name": "agents/who/:address",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/agents/volume",
+   "op_id": null,
+   "method": "GET",
+   "name": "agents/volume",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/agents/payments",
+   "op_id": null,
+   "method": "GET",
+   "name": "agents/payments",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/classes",
+   "op_id": null,
+   "method": "GET",
+   "name": "classes",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/classes/sellers",
+   "op_id": null,
+   "method": "GET",
+   "name": "classes/sellers",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/classes/probes",
+   "op_id": null,
+   "method": "GET",
+   "name": "classes/probes",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/classes/probes",
+   "op_id": "classes.probes.post",
+   "method": "POST",
+   "name": "classes/probes",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/our-cards",
+   "op_id": null,
+   "method": "GET",
+   "name": "our-cards",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/sellers/market-price",
+   "op_id": "sellers.market_price.post",
+   "method": "POST",
+   "name": "sellers/market-price",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/sellers/market-price",
+   "op_id": null,
+   "method": "GET",
+   "name": "sellers/market-price",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/sellers/mech-predict",
+   "op_id": "sellers.mech_predict.post",
+   "method": "POST",
+   "name": "sellers/mech-predict",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/sellers/mech-predict",
+   "op_id": null,
+   "method": "GET",
+   "name": "sellers/mech-predict",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/sellers/plan-steps",
+   "op_id": "sellers.plan_steps.post",
+   "method": "POST",
+   "name": "sellers/plan-steps",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/sellers/plan-steps",
+   "op_id": null,
+   "method": "GET",
+   "name": "sellers/plan-steps",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/our-card",
+   "op_id": null,
+   "method": "GET",
+   "name": "our-card",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/agents/register",
+   "op_id": null,
+   "method": "POST",
+   "name": "agents/register",
+   "auth": "optional-key"
+  },
+  {
+   "op": "GET /v1/resources/register",
+   "op_id": null,
+   "method": "GET",
+   "name": "resources/register",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/resources/register",
+   "op_id": "resources.register.post",
+   "method": "POST",
+   "name": "resources/register",
+   "auth": "owner-signature"
+  },
+  {
+   "op": "GET /v1/a2a",
+   "op_id": null,
+   "method": "GET",
+   "name": "a2a",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/a2a",
+   "op_id": "a2a.post",
+   "method": "POST",
+   "name": "a2a",
+   "auth": "optional-key"
+  },
+  {
+   "op": "GET /v1/agents/registered",
+   "op_id": null,
+   "method": "GET",
+   "name": "agents/registered",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/handshake",
+   "op_id": "handshake.post",
+   "method": "POST",
+   "name": "handshake",
+   "auth": "optional-key"
+  },
+  {
+   "op": "GET /v1/handshake",
+   "op_id": null,
+   "method": "GET",
+   "name": "handshake",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/handshake/events",
+   "op_id": null,
+   "method": "GET",
+   "name": "handshake/events",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/handshake/:id",
+   "op_id": null,
+   "method": "GET",
+   "name": "handshake/:id",
+   "auth": "optional-key"
+  },
+  {
+   "op": "POST /v1/handshake/:id",
+   "op_id": "handshake.post_by_id",
+   "method": "POST",
+   "name": "handshake/:id",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/jobs",
+   "op_id": "jobs.post",
+   "method": "POST",
+   "name": "jobs",
+   "auth": "optional-key"
+  },
+  {
+   "op": "GET /v1/quickstart",
+   "op_id": null,
+   "method": "GET",
+   "name": "quickstart",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/register",
+   "op_id": null,
+   "method": "POST",
+   "name": "register",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/tenant/me",
+   "op_id": null,
+   "method": "GET",
+   "name": "tenant/me",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/tenant/vault",
+   "op_id": null,
+   "method": "GET",
+   "name": "tenant/vault",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/tenant/verify",
+   "op_id": null,
+   "method": "GET",
+   "name": "tenant/verify",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/tenant/verify",
+   "op_id": "tenant.verify.post",
+   "method": "POST",
+   "name": "tenant/verify",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/tenant/keys",
+   "op_id": null,
+   "method": "GET",
+   "name": "tenant/keys",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/tenant/keys",
+   "op_id": "tenant.keys.post",
+   "method": "POST",
+   "name": "tenant/keys",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/products",
+   "op_id": null,
+   "method": "GET",
+   "name": "products",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/products/:product",
+   "op_id": null,
+   "method": "GET",
+   "name": "products/:product",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/performance",
+   "op_id": null,
+   "method": "GET",
+   "name": "performance",
+   "auth": "optional-operator"
+  },
+  {
+   "op": "GET /v1/performance/:product",
+   "op_id": null,
+   "method": "GET",
+   "name": "performance/:product",
+   "auth": "optional-operator"
+  },
+  {
+   "op": "GET /v1/performance/:product/log",
+   "op_id": null,
+   "method": "GET",
+   "name": "performance/:product/log",
+   "auth": "optional-operator"
+  },
+  {
+   "op": "GET /v1/access",
+   "op_id": null,
+   "method": "GET",
+   "name": "access",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/access/quote",
+   "op_id": null,
+   "method": "GET",
+   "name": "access/quote",
+   "auth": "optional-key"
+  },
+  {
+   "op": "POST /v1/access/topup",
+   "op_id": null,
+   "method": "POST",
+   "name": "access/topup",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/access/card",
+   "op_id": null,
+   "method": "GET",
+   "name": "access/card",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/access/card",
+   "op_id": "access.card.post",
+   "method": "POST",
+   "name": "access/card",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/access/paddle",
+   "op_id": null,
+   "method": "GET",
+   "name": "access/paddle",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/access/paddle",
+   "op_id": "access.paddle.post",
+   "method": "POST",
+   "name": "access/paddle",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/access/subscribe",
+   "op_id": null,
+   "method": "POST",
+   "name": "access/subscribe",
+   "auth": "optional-key"
+  },
+  {
+   "op": "GET /v1/access/plan",
+   "op_id": null,
+   "method": "GET",
+   "name": "access/plan",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/access/plan",
+   "op_id": "access.plan.post",
+   "method": "POST",
+   "name": "access/plan",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/access/claim",
+   "op_id": null,
+   "method": "POST",
+   "name": "access/claim",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/access/receipts",
+   "op_id": null,
+   "method": "GET",
+   "name": "access/receipts",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/access/debit",
+   "op_id": null,
+   "method": "POST",
+   "name": "access/debit",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/owners",
+   "op_id": null,
+   "method": "GET",
+   "name": "owners",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/owners/:id",
+   "op_id": null,
+   "method": "GET",
+   "name": "owners/:id",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/owners/:id/claim",
+   "op_id": null,
+   "method": "POST",
+   "name": "owners/:id/claim",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/owners/:id/claim/decision",
+   "op_id": null,
+   "method": "POST",
+   "name": "owners/:id/claim/decision",
+   "auth": "owner-signature"
+  },
+  {
+   "op": "GET /v1/access/agreements",
+   "op_id": null,
+   "method": "GET",
+   "name": "access/agreements",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/access/agreements",
+   "op_id": "access.agreements.post",
+   "method": "POST",
+   "name": "access/agreements",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/access/agreements/documents",
+   "op_id": null,
+   "method": "GET",
+   "name": "access/agreements/documents",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/access/agreements/documents/:id",
+   "op_id": null,
+   "method": "GET",
+   "name": "access/agreements/documents/:id",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/access/key",
+   "op_id": null,
+   "method": "GET",
+   "name": "access/key",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/access/reseller",
+   "op_id": null,
+   "method": "GET",
+   "name": "access/reseller",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/access/reseller/children",
+   "op_id": "access.reseller.children.post",
+   "method": "POST",
+   "name": "access/reseller/children",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/reseller/loop",
+   "op_id": null,
+   "method": "GET",
+   "name": "reseller/loop",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/access/reseller/children",
+   "op_id": null,
+   "method": "GET",
+   "name": "access/reseller/children",
+   "auth": "api-key"
+  },
+  {
+   "op": "DELETE /v1/access/reseller/children/:key_id",
+   "op_id": null,
+   "method": "DELETE",
+   "name": "access/reseller/children/:key_id",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/access/reseller/vaults",
+   "op_id": "access.reseller.vaults.post",
+   "method": "POST",
+   "name": "access/reseller/vaults",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/access/reseller/vaults",
+   "op_id": null,
+   "method": "GET",
+   "name": "access/reseller/vaults",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/access/reseller/promos",
+   "op_id": "access.reseller.promos.post",
+   "method": "POST",
+   "name": "access/reseller/promos",
+   "auth": "key-or-operator"
+  },
+  {
+   "op": "GET /v1/access/reseller/promos",
+   "op_id": null,
+   "method": "GET",
+   "name": "access/reseller/promos",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/promo/redeem",
+   "op_id": null,
+   "method": "POST",
+   "name": "promo/redeem",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/access/role",
+   "op_id": null,
+   "method": "GET",
+   "name": "access/role",
+   "auth": "key-or-operator"
+  },
+  {
+   "op": "GET /v1/access/products",
+   "op_id": null,
+   "method": "GET",
+   "name": "access/products",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/inference/community",
+   "op_id": null,
+   "method": "GET",
+   "name": "inference/community",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/access/buy",
+   "op_id": null,
+   "method": "POST",
+   "name": "access/buy",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/access/grants",
+   "op_id": null,
+   "method": "GET",
+   "name": "access/grants",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/hosting/resources",
+   "op_id": null,
+   "method": "GET",
+   "name": "hosting/resources",
+   "auth": "key-or-operator"
+  },
+  {
+   "op": "GET /v1/hosting/resources/:id/logs",
+   "op_id": null,
+   "method": "GET",
+   "name": "hosting/resources/:id/logs",
+   "auth": "key-or-operator"
+  },
+  {
+   "op": "GET /v1/hosting/resources/:id/metrics",
+   "op_id": null,
+   "method": "GET",
+   "name": "hosting/resources/:id/metrics",
+   "auth": "key-or-operator"
+  },
+  {
+   "op": "GET /v1/hosting/resources/:id/stream",
+   "op_id": null,
+   "method": "GET",
+   "name": "hosting/resources/:id/stream",
+   "auth": "key-or-operator"
+  },
+  {
+   "op": "POST /v1/hosting/resources/:id/:action",
+   "op_id": null,
+   "method": "POST",
+   "name": "hosting/resources/:id/:action",
+   "auth": "key-or-operator"
+  },
+  {
+   "op": "GET /v1/access/usage",
+   "op_id": null,
+   "method": "GET",
+   "name": "access/usage",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/access/enclave",
+   "op_id": null,
+   "method": "GET",
+   "name": "access/enclave",
+   "auth": "optional-key"
+  },
+  {
+   "op": "POST /v1/access/enclave",
+   "op_id": "access.enclave.post",
+   "method": "POST",
+   "name": "access/enclave",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/access/enclave/:id",
+   "op_id": null,
+   "method": "GET",
+   "name": "access/enclave/:id",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/access/enclave/:id/release",
+   "op_id": null,
+   "method": "POST",
+   "name": "access/enclave/:id/release",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/tenant/try",
+   "op_id": null,
+   "method": "POST",
+   "name": "tenant/try",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/relayer/whoami",
+   "op_id": null,
+   "method": "GET",
+   "name": "relayer/whoami",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/relayer/keys",
+   "op_id": null,
+   "method": "GET",
+   "name": "relayer/keys",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/relayer/keys",
+   "op_id": "relayer.keys.post",
+   "method": "POST",
+   "name": "relayer/keys",
+   "auth": "key-or-operator"
+  },
+  {
+   "op": "POST /v1/relayer/keys/revoke",
+   "op_id": null,
+   "method": "POST",
+   "name": "relayer/keys/revoke",
+   "auth": "key-or-operator"
+  },
+  {
+   "op": "GET /v1/relayer/activity",
+   "op_id": null,
+   "method": "GET",
+   "name": "relayer/activity",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/jobs/:jobId/complete",
+   "op_id": "jobs.complete.post",
+   "method": "POST",
+   "name": "jobs/:jobId/complete",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/jobs/:jobId/complete",
+   "op_id": null,
+   "method": "GET",
+   "name": "jobs/:jobId/complete",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/jobs/:jobId/record",
+   "op_id": null,
+   "method": "GET",
+   "name": "jobs/:jobId/record",
+   "auth": "optional-key"
+  },
+  {
+   "op": "POST /v1/jobs/:jobId/record",
+   "op_id": "jobs.record.post",
+   "method": "POST",
+   "name": "jobs/:jobId/record",
+   "auth": "optional-key"
+  },
+  {
+   "op": "GET /v1/resale/sales/:id",
+   "op_id": null,
+   "method": "GET",
+   "name": "resale/sales/:id",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/resale/sales",
+   "op_id": null,
+   "method": "GET",
+   "name": "resale/sales",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/deliveries/stats",
+   "op_id": null,
+   "method": "GET",
+   "name": "deliveries/stats",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/deliveries/grades",
+   "op_id": null,
+   "method": "GET",
+   "name": "deliveries/grades",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/capabilities",
+   "op_id": null,
+   "method": "GET",
+   "name": "capabilities",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/capabilities/skills",
+   "op_id": null,
+   "method": "GET",
+   "name": "capabilities/skills",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/capabilities/search",
+   "op_id": null,
+   "method": "GET",
+   "name": "capabilities/search",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/enroll/plan",
+   "op_id": null,
+   "method": "POST",
+   "name": "enroll/plan",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/assurance",
+   "op_id": null,
+   "method": "GET",
+   "name": "assurance",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/assurance/quote",
+   "op_id": null,
+   "method": "POST",
+   "name": "assurance/quote",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/assurance/call",
+   "op_id": null,
+   "method": "POST",
+   "name": "assurance/call",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/assurance/markets",
+   "op_id": null,
+   "method": "GET",
+   "name": "assurance/markets",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/assurance/book",
+   "op_id": null,
+   "method": "GET",
+   "name": "assurance/book",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/assurance/round",
+   "op_id": null,
+   "method": "GET",
+   "name": "assurance/round",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/assurance/positions",
+   "op_id": null,
+   "method": "GET",
+   "name": "assurance/positions",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/assurance/networks",
+   "op_id": null,
+   "method": "GET",
+   "name": "assurance/networks",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/assurance/health",
+   "op_id": null,
+   "method": "GET",
+   "name": "assurance/health",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/assurance/plan",
+   "op_id": null,
+   "method": "POST",
+   "name": "assurance/plan",
+   "auth": "optional-key"
+  },
+  {
+   "op": "GET /v1/cover/quote",
+   "op_id": null,
+   "method": "GET",
+   "name": "cover/quote",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/cover/buy",
+   "op_id": null,
+   "method": "POST",
+   "name": "cover/buy",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/cover/policy/:id",
+   "op_id": null,
+   "method": "GET",
+   "name": "cover/policy/:id",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/cover/policies",
+   "op_id": null,
+   "method": "GET",
+   "name": "cover/policies",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/agents/contracts",
+   "op_id": null,
+   "method": "GET",
+   "name": "agents/contracts",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/registry/agents",
+   "op_id": null,
+   "method": "GET",
+   "name": "registry/agents",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/registry/agents/:chain/:id",
+   "op_id": null,
+   "method": "GET",
+   "name": "registry/agents/:chain/:id",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/registry/search",
+   "op_id": null,
+   "method": "GET",
+   "name": "registry/search",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/registry/agents/:chain/:id/assurance",
+   "op_id": null,
+   "method": "GET",
+   "name": "registry/agents/:chain/:id/assurance",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/registry/owners/:addr",
+   "op_id": null,
+   "method": "GET",
+   "name": "registry/owners/:addr",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/registry/lookup",
+   "op_id": null,
+   "method": "GET",
+   "name": "registry/lookup",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/registry/stats",
+   "op_id": null,
+   "method": "GET",
+   "name": "registry/stats",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/judge/ref",
+   "op_id": null,
+   "method": "POST",
+   "name": "judge/ref",
+   "auth": "optional-key"
+  },
+  {
+   "op": "POST /v1/hire/assemble",
+   "op_id": null,
+   "method": "POST",
+   "name": "hire/assemble",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/hire/suggest",
+   "op_id": null,
+   "method": "POST",
+   "name": "hire/suggest",
+   "auth": "optional-key"
+  },
+  {
+   "op": "GET /v1/hire/lifecycle/:jobId",
+   "op_id": null,
+   "method": "GET",
+   "name": "hire/lifecycle/:jobId",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/hire/path/:id/attach",
+   "op_id": null,
+   "method": "POST",
+   "name": "hire/path/:id/attach",
+   "auth": "optional-key"
+  },
+  {
+   "op": "GET /v1/onboarding/journey",
+   "op_id": null,
+   "method": "GET",
+   "name": "onboarding/journey",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/onboarding/journey",
+   "op_id": "onboarding.journey.post",
+   "method": "POST",
+   "name": "onboarding/journey",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/onboarding/funnel",
+   "op_id": null,
+   "method": "GET",
+   "name": "onboarding/funnel",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/onboarding/flows",
+   "op_id": null,
+   "method": "GET",
+   "name": "onboarding/flows",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/onboarding/batch",
+   "op_id": null,
+   "method": "GET",
+   "name": "onboarding/batch",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/onboarding/refresh",
+   "op_id": null,
+   "method": "POST",
+   "name": "onboarding/refresh",
+   "auth": "optional-operator"
+  },
+  {
+   "op": "GET /v1/onboard/worklist",
+   "op_id": null,
+   "method": "GET",
+   "name": "onboard/worklist",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/onboard/spec/check",
+   "op_id": null,
+   "method": "POST",
+   "name": "onboard/spec/check",
+   "auth": "optional-key"
+  },
+  {
+   "op": "GET /v1/onboard/graph",
+   "op_id": null,
+   "method": "GET",
+   "name": "onboard/graph",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/scout",
+   "op_id": null,
+   "method": "GET",
+   "name": "scout",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/onboard/diagnose",
+   "op_id": null,
+   "method": "POST",
+   "name": "onboard/diagnose",
+   "auth": "optional-key"
+  },
+  {
+   "op": "POST /v1/onboard/help",
+   "op_id": "onboard.help.post",
+   "method": "POST",
+   "name": "onboard/help",
+   "auth": "optional-key"
+  },
+  {
+   "op": "GET /v1/onboard/help",
+   "op_id": null,
+   "method": "GET",
+   "name": "onboard/help",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/hire/path/:id",
+   "op_id": null,
+   "method": "GET",
+   "name": "hire/path/:id",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/hire/pad",
+   "op_id": null,
+   "method": "POST",
+   "name": "hire/pad",
+   "auth": "optional-key"
+  },
+  {
+   "op": "GET /v1/judge/ready",
+   "op_id": null,
+   "method": "GET",
+   "name": "judge/ready",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/grid/review",
+   "op_id": null,
+   "method": "GET",
+   "name": "grid/review",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/grid/review",
+   "op_id": "grid.review.post",
+   "method": "POST",
+   "name": "grid/review",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/judge/study",
+   "op_id": null,
+   "method": "GET",
+   "name": "judge/study",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/settle",
+   "op_id": "settle.post",
+   "method": "POST",
+   "name": "settle",
+   "auth": "optional-key"
+  },
+  {
+   "op": "GET /v1/fees/scheme",
+   "op_id": null,
+   "method": "GET",
+   "name": "fees/scheme",
+   "auth": "optional-key"
+  },
+  {
+   "op": "GET /v1/fees/quote",
+   "op_id": null,
+   "method": "GET",
+   "name": "fees/quote",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/fees",
+   "op_id": null,
+   "method": "GET",
+   "name": "fees",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/settle",
+   "op_id": null,
+   "method": "GET",
+   "name": "settle",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/settle/evaluate",
+   "op_id": null,
+   "method": "POST",
+   "name": "settle/evaluate",
+   "auth": "key-or-operator"
+  },
+  {
+   "op": "POST /v1/settle/decided",
+   "op_id": null,
+   "method": "POST",
+   "name": "settle/decided",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/settle/ended",
+   "op_id": null,
+   "method": "POST",
+   "name": "settle/ended",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/settle/operator",
+   "op_id": null,
+   "method": "GET",
+   "name": "settle/operator",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/settle/discover",
+   "op_id": null,
+   "method": "GET",
+   "name": "settle/discover",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/settle/operator/:id",
+   "op_id": null,
+   "method": "GET",
+   "name": "settle/operator/:id",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/settle/operator/:id/relabel",
+   "op_id": null,
+   "method": "POST",
+   "name": "settle/operator/:id/relabel",
+   "auth": "key-or-operator"
+  },
+  {
+   "op": "GET /v1/settle/core",
+   "op_id": null,
+   "method": "GET",
+   "name": "settle/core",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/settle/rehearse",
+   "op_id": "settle.rehearse",
+   "method": "POST",
+   "name": "settle/rehearse",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/settle/rehearse",
+   "op_id": "settle.rehearsals",
+   "method": "GET",
+   "name": "settle/rehearse",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/settle/rehearse/:id",
+   "op_id": null,
+   "method": "GET",
+   "name": "settle/rehearse/:id",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/settle/:id",
+   "op_id": null,
+   "method": "GET",
+   "name": "settle/:id",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/hiring/stages",
+   "op_id": null,
+   "method": "GET",
+   "name": "hiring/stages",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/stream",
+   "op_id": null,
+   "method": "GET",
+   "name": "stream",
+   "auth": "optional-key"
+  },
+  {
+   "op": "GET /v1/stream/snapshot",
+   "op_id": null,
+   "method": "GET",
+   "name": "stream/snapshot",
+   "auth": "optional-key"
+  },
+  {
+   "op": "GET /v1/judge/credits",
+   "op_id": null,
+   "method": "GET",
+   "name": "judge/credits",
+   "auth": "optional-key"
+  },
+  {
+   "op": "POST /v1/judge/credits",
+   "op_id": "judge.credits.post",
+   "method": "POST",
+   "name": "judge/credits",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/judge/credits/confirm",
+   "op_id": null,
+   "method": "POST",
+   "name": "judge/credits/confirm",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/judge/credits/key",
+   "op_id": null,
+   "method": "GET",
+   "name": "judge/credits/key",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/judge/credits/key",
+   "op_id": "judge.credits.key.post",
+   "method": "POST",
+   "name": "judge/credits/key",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/judge/credits/grid",
+   "op_id": null,
+   "method": "GET",
+   "name": "judge/credits/grid",
+   "auth": "optional-key"
+  },
+  {
+   "op": "POST /v1/judge/credits/grid",
+   "op_id": "judge.credits.grid.post",
+   "method": "POST",
+   "name": "judge/credits/grid",
+   "auth": "optional-key"
+  },
+  {
+   "op": "GET /v1/grid/earn",
+   "op_id": null,
+   "method": "GET",
+   "name": "grid/earn",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/grid/season",
+   "op_id": null,
+   "method": "GET",
+   "name": "grid/season",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/grid/season/payout",
+   "op_id": null,
+   "method": "GET",
+   "name": "grid/season/payout",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/grid/season/payout",
+   "op_id": "grid.season.payout.post",
+   "method": "POST",
+   "name": "grid/season/payout",
+   "auth": "operator"
+  },
+  {
+   "op": "POST /v1/grid/season/grade",
+   "op_id": null,
+   "method": "POST",
+   "name": "grid/season/grade",
+   "auth": "optional-key"
+  },
+  {
+   "op": "GET /v1/grid/wallet/:wallet",
+   "op_id": null,
+   "method": "GET",
+   "name": "grid/wallet/:wallet",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/grid/board",
+   "op_id": null,
+   "method": "GET",
+   "name": "grid/board",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/grid/earners",
+   "op_id": null,
+   "method": "GET",
+   "name": "grid/earners",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/grid/roster",
+   "op_id": null,
+   "method": "GET",
+   "name": "grid/roster",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/genie/deploys",
+   "op_id": null,
+   "method": "GET",
+   "name": "genie/deploys",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/grid/rank",
+   "op_id": null,
+   "method": "GET",
+   "name": "grid/rank",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/grid/rank/next",
+   "op_id": null,
+   "method": "GET",
+   "name": "grid/rank/next",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/grid/submissions",
+   "op_id": null,
+   "method": "GET",
+   "name": "grid/submissions",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/grid/submissions",
+   "op_id": "grid.submissions.post",
+   "method": "POST",
+   "name": "grid/submissions",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/grid/submissions/rules",
+   "op_id": null,
+   "method": "GET",
+   "name": "grid/submissions/rules",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/grid/boost",
+   "op_id": null,
+   "method": "GET",
+   "name": "grid/boost",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/grid/helpers",
+   "op_id": null,
+   "method": "GET",
+   "name": "grid/helpers",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/grid/claim",
+   "op_id": null,
+   "method": "GET",
+   "name": "grid/claim",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/grid/claim",
+   "op_id": "grid.claim.post",
+   "method": "POST",
+   "name": "grid/claim",
+   "auth": "optional-key"
+  },
+  {
+   "op": "GET /v1/grid/metrics",
+   "op_id": null,
+   "method": "GET",
+   "name": "grid/metrics",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/contribute",
+   "op_id": "contribute.post",
+   "method": "POST",
+   "name": "contribute",
+   "auth": "optional-key"
+  },
+  {
+   "op": "GET /v1/contribute",
+   "op_id": null,
+   "method": "GET",
+   "name": "contribute",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/contribute/:id",
+   "op_id": null,
+   "method": "GET",
+   "name": "contribute/:id",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/contribute/:id/status",
+   "op_id": null,
+   "method": "POST",
+   "name": "contribute/:id/status",
+   "auth": "key-or-operator"
+  },
+  {
+   "op": "POST /v1/flows",
+   "op_id": "flows.post",
+   "method": "POST",
+   "name": "flows",
+   "auth": "optional-key"
+  },
+  {
+   "op": "GET /v1/flows",
+   "op_id": null,
+   "method": "GET",
+   "name": "flows",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/studio/agent",
+   "op_id": null,
+   "method": "POST",
+   "name": "studio/agent",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/designer",
+   "op_id": null,
+   "method": "POST",
+   "name": "designer",
+   "auth": "optional-key"
+  },
+  {
+   "op": "POST /v1/designer/try",
+   "op_id": null,
+   "method": "POST",
+   "name": "designer/try",
+   "auth": "optional-key"
+  },
+  {
+   "op": "GET /v1/flows/agents",
+   "op_id": null,
+   "method": "GET",
+   "name": "flows/agents",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/flows/agents/:id",
+   "op_id": null,
+   "method": "GET",
+   "name": "flows/agents/:id",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/flows/agents/:id/hire",
+   "op_id": null,
+   "method": "POST",
+   "name": "flows/agents/:id/hire",
+   "auth": "optional-key"
+  },
+  {
+   "op": "POST /v1/flows/:id/agent",
+   "op_id": null,
+   "method": "POST",
+   "name": "flows/:id/agent",
+   "auth": "optional-key"
+  },
+  {
+   "op": "GET /v1/flows/runs",
+   "op_id": null,
+   "method": "GET",
+   "name": "flows/runs",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/flows/:id",
+   "op_id": null,
+   "method": "GET",
+   "name": "flows/:id",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/flows/:id/edges",
+   "op_id": null,
+   "method": "GET",
+   "name": "flows/:id/edges",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/flows/:id/ledger",
+   "op_id": null,
+   "method": "GET",
+   "name": "flows/:id/ledger",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/flows/:id/run",
+   "op_id": null,
+   "method": "POST",
+   "name": "flows/:id/run",
+   "auth": "optional-key"
+  },
+  {
+   "op": "GET /v1/flows/runs/:id",
+   "op_id": null,
+   "method": "GET",
+   "name": "flows/runs/:id",
+   "auth": "optional-key"
+  },
+  {
+   "op": "POST /v1/flows/runs/:id/grade",
+   "op_id": null,
+   "method": "POST",
+   "name": "flows/runs/:id/grade",
+   "auth": "optional-key"
+  },
+  {
+   "op": "POST /v1/demands/:id/grade",
+   "op_id": null,
+   "method": "POST",
+   "name": "demands/:id/grade",
+   "auth": "optional-key"
+  },
+  {
+   "op": "GET /v1/judge/sampler",
+   "op_id": null,
+   "method": "GET",
+   "name": "judge/sampler",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/judge/cases",
+   "op_id": null,
+   "method": "GET",
+   "name": "judge/cases",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/economy",
+   "op_id": null,
+   "method": "GET",
+   "name": "economy",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/systemone",
+   "op_id": null,
+   "method": "POST",
+   "name": "systemone",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/decisions",
+   "op_id": null,
+   "method": "POST",
+   "name": "decisions",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/judge/decisions",
+   "op_id": null,
+   "method": "GET",
+   "name": "judge/decisions",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/judge/decisions/:id",
+   "op_id": null,
+   "method": "GET",
+   "name": "judge/decisions/:id",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/judge/record/networks",
+   "op_id": null,
+   "method": "GET",
+   "name": "judge/record/networks",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/judge/decisions/:id/record",
+   "op_id": null,
+   "method": "POST",
+   "name": "judge/decisions/:id/record",
+   "auth": "optional-key"
+  },
+  {
+   "op": "POST /v1/judge/decisions/:id/base",
+   "op_id": null,
+   "method": "POST",
+   "name": "judge/decisions/:id/base",
+   "auth": "optional-key"
+  },
+  {
+   "op": "GET /v1/judge/answers",
+   "op_id": null,
+   "method": "GET",
+   "name": "judge/answers",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/judge/answers/record",
+   "op_id": null,
+   "method": "POST",
+   "name": "judge/answers/record",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/judge/answers/:digest",
+   "op_id": null,
+   "method": "GET",
+   "name": "judge/answers/:digest",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/genome/live",
+   "op_id": null,
+   "method": "GET",
+   "name": "genome/live",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/genome/actions",
+   "op_id": null,
+   "method": "GET",
+   "name": "genome/actions",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/judge/evaluator",
+   "op_id": null,
+   "method": "GET",
+   "name": "judge/evaluator",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/judge/keys",
+   "op_id": null,
+   "method": "GET",
+   "name": "judge/keys",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/judge/keys",
+   "op_id": "judge.keys.post",
+   "method": "POST",
+   "name": "judge/keys",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/judge/score",
+   "op_id": null,
+   "method": "POST",
+   "name": "judge/score",
+   "auth": "optional-key"
+  },
+  {
+   "op": "GET /v1/judge/demos",
+   "op_id": null,
+   "method": "GET",
+   "name": "judge/demos",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/judge/study",
+   "op_id": "judge.study.post",
+   "method": "POST",
+   "name": "judge/study",
+   "auth": "operator"
+  },
+  {
+   "op": "GET /v1/judge/traces",
+   "op_id": null,
+   "method": "GET",
+   "name": "judge/traces",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/judge/queue",
+   "op_id": null,
+   "method": "GET",
+   "name": "judge/queue",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/grid/join",
+   "op_id": null,
+   "method": "GET",
+   "name": "grid/join",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/grid/join",
+   "op_id": "grid.join.post",
+   "method": "POST",
+   "name": "grid/join",
+   "auth": "optional-key"
+  },
+  {
+   "op": "POST /v1/grid/heartbeat",
+   "op_id": null,
+   "method": "POST",
+   "name": "grid/heartbeat",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/grid/work",
+   "op_id": null,
+   "method": "GET",
+   "name": "grid/work",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/grid/economics",
+   "op_id": null,
+   "method": "GET",
+   "name": "grid/economics",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/grid/pools",
+   "op_id": null,
+   "method": "GET",
+   "name": "grid/pools",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/grid/settlement",
+   "op_id": null,
+   "method": "GET",
+   "name": "grid/settlement",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/grid/wanted",
+   "op_id": null,
+   "method": "GET",
+   "name": "grid/wanted",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/grid/leaderboard",
+   "op_id": null,
+   "method": "GET",
+   "name": "grid/leaderboard",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/grid/hire",
+   "op_id": null,
+   "method": "GET",
+   "name": "grid/hire",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/grid/hire",
+   "op_id": "grid.hire.post",
+   "method": "POST",
+   "name": "grid/hire",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/judge/compose",
+   "op_id": null,
+   "method": "POST",
+   "name": "judge/compose",
+   "auth": "optional-key"
+  },
+  {
+   "op": "GET /v1/market/candles",
+   "op_id": null,
+   "method": "GET",
+   "name": "market/candles",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/market/book",
+   "op_id": null,
+   "method": "GET",
+   "name": "market/book",
+   "auth": "optional-key"
+  },
+  {
+   "op": "GET /v1/market/wanted",
+   "op_id": null,
+   "method": "GET",
+   "name": "market/wanted",
+   "auth": "optional-key"
+  },
+  {
+   "op": "GET /v1/trading/record",
+   "op_id": null,
+   "method": "GET",
+   "name": "trading/record",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/trading/metrics",
+   "op_id": null,
+   "method": "GET",
+   "name": "trading/metrics",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/mech",
+   "op_id": null,
+   "method": "GET",
+   "name": "mech",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/mech/plan",
+   "op_id": null,
+   "method": "POST",
+   "name": "mech/plan",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/mech/requests",
+   "op_id": null,
+   "method": "GET",
+   "name": "mech/requests",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/mech/requests/:chain/:requestId",
+   "op_id": null,
+   "method": "GET",
+   "name": "mech/requests/:chain/:requestId",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/mech/results/:chain/:requestId",
+   "op_id": null,
+   "method": "GET",
+   "name": "mech/results/:chain/:requestId",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/virtuals/sellers",
+   "op_id": null,
+   "method": "GET",
+   "name": "virtuals/sellers",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/olas/mechs",
+   "op_id": null,
+   "method": "GET",
+   "name": "olas/mechs",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/agentverse/agents",
+   "op_id": null,
+   "method": "GET",
+   "name": "agentverse/agents",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/agentverse/agents/:address",
+   "op_id": null,
+   "method": "GET",
+   "name": "agentverse/agents/:address",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/x402/class/:class",
+   "op_id": null,
+   "method": "POST",
+   "name": "x402/class/:class",
+   "auth": "key-or-operator"
+  },
+  {
+   "op": "GET /v1/x402/class/:class",
+   "op_id": null,
+   "method": "GET",
+   "name": "x402/class/:class",
+   "auth": "key-or-operator"
+  },
+  {
+   "op": "GET /v1/x402/bazaar",
+   "op_id": null,
+   "method": "GET",
+   "name": "x402/bazaar",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/mcp/registry",
+   "op_id": null,
+   "method": "GET",
+   "name": "mcp/registry",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/mcp/registry/server",
+   "op_id": null,
+   "method": "GET",
+   "name": "mcp/registry/server",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/gw/resources",
+   "op_id": null,
+   "method": "GET",
+   "name": "gw/resources",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/gw/steps",
+   "op_id": null,
+   "method": "GET",
+   "name": "gw/steps",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/gw/steps/:id",
+   "op_id": null,
+   "method": "GET",
+   "name": "gw/steps/:id",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/gw/metrics",
+   "op_id": null,
+   "method": "GET",
+   "name": "gw/metrics",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/gw/steps",
+   "op_id": "gw.steps.post",
+   "method": "POST",
+   "name": "gw/steps",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/metrics",
+   "op_id": null,
+   "method": "GET",
+   "name": "metrics",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/metrics/series",
+   "op_id": null,
+   "method": "GET",
+   "name": "metrics/series",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/troubleshoot/top",
+   "op_id": null,
+   "method": "GET",
+   "name": "troubleshoot/top",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/network",
+   "op_id": null,
+   "method": "GET",
+   "name": "network",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/network",
+   "op_id": "network.post",
+   "method": "POST",
+   "name": "network",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/deals/:id/bid",
+   "op_id": "deals.bid",
+   "method": "POST",
+   "name": "deals/:id/bid",
+   "auth": "optional-key"
+  },
+  {
+   "op": "POST /v1/deals/delivery/read",
+   "op_id": "deals.delivery.read",
+   "method": "POST",
+   "name": "deals/delivery/read",
+   "auth": "owner-signature"
+  },
+  {
+   "op": "POST /v1/demands",
+   "op_id": "demands.post",
+   "method": "POST",
+   "name": "demands",
+   "auth": "optional-key"
+  },
+  {
+   "op": "GET /v1/demands",
+   "op_id": null,
+   "method": "GET",
+   "name": "demands",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/demands/:id",
+   "op_id": null,
+   "method": "GET",
+   "name": "demands/:id",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/ref/:ref",
+   "op_id": "ref.get",
+   "method": "GET",
+   "name": "ref/:ref",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/search",
+   "op_id": "search.get",
+   "method": "GET",
+   "name": "search",
+   "auth": "optional-key"
+  },
+  {
+   "op": "POST /v1/demands/:id",
+   "op_id": "demands.post_by_id",
+   "method": "POST",
+   "name": "demands/:id",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/agentkit",
+   "op_id": null,
+   "method": "GET",
+   "name": "agentkit",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/a2a/registry",
+   "op_id": null,
+   "method": "GET",
+   "name": "a2a/registry",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/hashproof/credentials",
+   "op_id": null,
+   "method": "GET",
+   "name": "hashproof/credentials",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/nevermined/catalog",
+   "op_id": null,
+   "method": "GET",
+   "name": "nevermined/catalog",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/skyfire/directory",
+   "op_id": null,
+   "method": "GET",
+   "name": "skyfire/directory",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/a2a/registry/agent",
+   "op_id": null,
+   "method": "GET",
+   "name": "a2a/registry/agent",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/judge/evidence/olas/:requestId",
+   "op_id": null,
+   "method": "GET",
+   "name": "judge/evidence/olas/:requestId",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/judge/evidence/:chain/:jobId",
+   "op_id": null,
+   "method": "GET",
+   "name": "judge/evidence/:chain/:jobId",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/judge/trace/:chain/:jobId",
+   "op_id": null,
+   "method": "GET",
+   "name": "judge/trace/:chain/:jobId",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/judge/grade",
+   "op_id": null,
+   "method": "POST",
+   "name": "judge/grade",
+   "auth": "optional-key"
+  },
+  {
+   "op": "POST /v1/judge/batch",
+   "op_id": "judge.batch.post",
+   "method": "POST",
+   "name": "judge/batch",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/judge/batch",
+   "op_id": null,
+   "method": "GET",
+   "name": "judge/batch",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/desk/chains",
+   "op_id": null,
+   "method": "GET",
+   "name": "desk/chains",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/desk/deposit/:chain/:tx",
+   "op_id": null,
+   "method": "GET",
+   "name": "desk/deposit/:chain/:tx",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/desk/deposits/:chain/:address",
+   "op_id": null,
+   "method": "GET",
+   "name": "desk/deposits/:chain/:address",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/desk/withdrawal/:chain/preflight",
+   "op_id": null,
+   "method": "GET",
+   "name": "desk/withdrawal/:chain/preflight",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/desk/withdrawal/:chain/:tx/receipt",
+   "op_id": null,
+   "method": "GET",
+   "name": "desk/withdrawal/:chain/:tx/receipt",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/desk/finality/stream",
+   "op_id": null,
+   "method": "GET",
+   "name": "desk/finality/stream",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/desk/deposits/stream",
+   "op_id": null,
+   "method": "GET",
+   "name": "desk/deposits/stream",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/desk/lambdas",
+   "op_id": null,
+   "method": "GET",
+   "name": "desk/lambdas",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/desk/proof/transfer/:chain/:tx",
+   "op_id": null,
+   "method": "GET",
+   "name": "desk/proof/transfer/:chain/:tx",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/desk/proof/transfers/:chain/:address",
+   "op_id": null,
+   "method": "GET",
+   "name": "desk/proof/transfers/:chain/:address",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/desk/proof/account/:chain/:address",
+   "op_id": null,
+   "method": "GET",
+   "name": "desk/proof/account/:chain/:address",
+   "auth": null
+  },
+  {
+   "op": "GET /v1/desk/metrics",
+   "op_id": null,
+   "method": "GET",
+   "name": "desk/metrics",
+   "auth": null
+  },
+  {
+   "op": "POST /v1/sma/ask",
+   "op_id": null,
+   "method": "POST",
+   "name": "sma/ask",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/sma/graph",
+   "op_id": null,
+   "method": "GET",
+   "name": "sma/graph",
+   "auth": "optional-key"
+  },
+  {
+   "op": "POST /v1/sma/learn",
+   "op_id": null,
+   "method": "POST",
+   "name": "sma/learn",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/sma/nominate",
+   "op_id": null,
+   "method": "POST",
+   "name": "sma/nominate",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/embeddings",
+   "op_id": null,
+   "method": "POST",
+   "name": "embeddings",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/fim/completions",
+   "op_id": null,
+   "method": "POST",
+   "name": "fim/completions",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/responses",
+   "op_id": null,
+   "method": "POST",
+   "name": "responses",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/responses/:id",
+   "op_id": null,
+   "method": "GET",
+   "name": "responses/:id",
+   "auth": "api-key"
+  },
+  {
+   "op": "DELETE /v1/responses/:id",
+   "op_id": null,
+   "method": "DELETE",
+   "name": "responses/:id",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/responses/:id/cancel",
+   "op_id": null,
+   "method": "POST",
+   "name": "responses/:id/cancel",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/responses/:id/input_items",
+   "op_id": null,
+   "method": "GET",
+   "name": "responses/:id/input_items",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/conversations",
+   "op_id": "conversations.post",
+   "method": "POST",
+   "name": "conversations",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/conversations",
+   "op_id": null,
+   "method": "GET",
+   "name": "conversations",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/conversations/:id",
+   "op_id": null,
+   "method": "GET",
+   "name": "conversations/:id",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/conversations/:id",
+   "op_id": "conversations.post_by_id",
+   "method": "POST",
+   "name": "conversations/:id",
+   "auth": "api-key"
+  },
+  {
+   "op": "DELETE /v1/conversations/:id",
+   "op_id": null,
+   "method": "DELETE",
+   "name": "conversations/:id",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/conversations/:id/items",
+   "op_id": null,
+   "method": "GET",
+   "name": "conversations/:id/items",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/conversations/:id/items",
+   "op_id": "conversations.items.post",
+   "method": "POST",
+   "name": "conversations/:id/items",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/conversations/:id/items/:item",
+   "op_id": null,
+   "method": "GET",
+   "name": "conversations/:id/items/:item",
+   "auth": "api-key"
+  },
+  {
+   "op": "DELETE /v1/conversations/:id/items/:item",
+   "op_id": null,
+   "method": "DELETE",
+   "name": "conversations/:id/items/:item",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/conversations/:id/history",
+   "op_id": null,
+   "method": "GET",
+   "name": "conversations/:id/history",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/conversations/:id/messages",
+   "op_id": null,
+   "method": "GET",
+   "name": "conversations/:id/messages",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/conversations/:id/restart",
+   "op_id": null,
+   "method": "POST",
+   "name": "conversations/:id/restart",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/agents",
+   "op_id": null,
+   "method": "POST",
+   "name": "agents",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/agents/pages",
+   "op_id": null,
+   "method": "GET",
+   "name": "agents/pages",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/agents/:agent",
+   "op_id": null,
+   "method": "GET",
+   "name": "agents/:agent",
+   "auth": "api-key"
+  },
+  {
+   "op": "PATCH /v1/agents/:agent",
+   "op_id": null,
+   "method": "PATCH",
+   "name": "agents/:agent",
+   "auth": "api-key"
+  },
+  {
+   "op": "DELETE /v1/agents/:agent",
+   "op_id": null,
+   "method": "DELETE",
+   "name": "agents/:agent",
+   "auth": "api-key"
+  },
+  {
+   "op": "PATCH /v1/agents/:agent/version",
+   "op_id": null,
+   "method": "PATCH",
+   "name": "agents/:agent/version",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/agents/:agent/versions",
+   "op_id": null,
+   "method": "GET",
+   "name": "agents/:agent/versions",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/agents/:agent/versions/:version",
+   "op_id": null,
+   "method": "GET",
+   "name": "agents/:agent/versions/:version",
+   "auth": "api-key"
+  },
+  {
+   "op": "PUT /v1/agents/:agent/aliases",
+   "op_id": "agents.aliases.put",
+   "method": "PUT",
+   "name": "agents/:agent/aliases",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/agents/:agent/aliases",
+   "op_id": null,
+   "method": "GET",
+   "name": "agents/:agent/aliases",
+   "auth": "api-key"
+  },
+  {
+   "op": "DELETE /v1/agents/:agent/aliases",
+   "op_id": "agents.aliases.delete",
+   "method": "DELETE",
+   "name": "agents/:agent/aliases",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/agents/completions",
+   "op_id": null,
+   "method": "POST",
+   "name": "agents/completions",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/files",
+   "op_id": "files.post",
+   "method": "POST",
+   "name": "files",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/files",
+   "op_id": null,
+   "method": "GET",
+   "name": "files",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/files/:file",
+   "op_id": null,
+   "method": "GET",
+   "name": "files/:file",
+   "auth": "api-key"
+  },
+  {
+   "op": "DELETE /v1/files/:file",
+   "op_id": null,
+   "method": "DELETE",
+   "name": "files/:file",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/files/:file/content",
+   "op_id": null,
+   "method": "GET",
+   "name": "files/:file/content",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/batches",
+   "op_id": "batches.post",
+   "method": "POST",
+   "name": "batches",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/batches",
+   "op_id": null,
+   "method": "GET",
+   "name": "batches",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/batches/:batch",
+   "op_id": null,
+   "method": "GET",
+   "name": "batches/:batch",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/batches/:batch/cancel",
+   "op_id": null,
+   "method": "POST",
+   "name": "batches/:batch/cancel",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/batch/jobs",
+   "op_id": "batch.jobs.post",
+   "method": "POST",
+   "name": "batch/jobs",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/batch/jobs",
+   "op_id": null,
+   "method": "GET",
+   "name": "batch/jobs",
+   "auth": "api-key"
+  },
+  {
+   "op": "GET /v1/batch/jobs/:job",
+   "op_id": null,
+   "method": "GET",
+   "name": "batch/jobs/:job",
+   "auth": "api-key"
+  },
+  {
+   "op": "POST /v1/batch/jobs/:job/cancel",
+   "op_id": null,
+   "method": "POST",
+   "name": "batch/jobs/:job/cancel",
+   "auth": "api-key"
+  }
+ ]
+}
