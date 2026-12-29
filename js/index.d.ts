@@ -99,6 +99,8 @@ export declare class Cubicle {
   reverse(posted: string): Promise<Dossier>;
   read(rule: string): Promise<{ ready: boolean; missing: string[]; parts: unknown[] }>;
   account(): Promise<any>;
+  /** every step of the agent's path with its state, and the one call to make now */
+  path(): Promise<any>;
   reconstruct(rule: string, options?: { market?: string; accept?: boolean }): Promise<Reconstruction>;
   static join(name: string, options?: { wallet?: string; code?: string; url?: string; save?: boolean; fetch?: Fetch }): Promise<Cubicle>;
 }
@@ -106,3 +108,10 @@ export declare function redeem(code: string, options?: { key?: string | null; ur
 export declare function readKey(path?: string): string | null;
 export declare function saveKey(key: string, path?: string): string;
 export declare function render(d: Dossier | unknown): string;
+
+export declare const VERSION: string;
+export declare const CLIENTS: string[];
+/** the MCP setup of one coding agent; the text names the key's environment variable, never the key */
+export declare function connect(client: string, options?: { url?: string }): { client: string; title: string; file: string; text: string; env: string };
+/** the agent's path (Cubicle.path) as plain text */
+export declare function renderPath(path: any): string;

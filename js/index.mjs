@@ -25,6 +25,9 @@ export { CubicleError, REASONS, codeOf } from "./core/errors.mjs";
 export { Transport, keyedRefusal } from "./core/transport.mjs";
 export { Ops, argProblems } from "./core/ops.mjs";
 
+const here = (f) => JSON.parse(readFileSync(new URL(f, import.meta.url), "utf8"));
+export const VERSION = here("./package.json").version;
+const CONNECT = here("./gen/connect.json");
 const OPS = new Ops();
 const M = OPS.manifest;
 export const URL_DEFAULT = `${M.hosts.deck}${M.mcp.path}`;
@@ -66,7 +69,7 @@ export class Cubicle {
   [Symbol.for("nodejs.util.inspect.custom")]() { return `Cubicle(url=${this.url}, signedIn=${this.signedIn})`; }
 
   rpc(method, params) { return this.#client.rpc(method, params); }
-  initialize() { return this.rpc("initialize", { protocolVersion: PROTOCOL, capabilities: {}, clientInfo: { name: "cubicle-sdk-js", version: "0.3.0" } }); }
+  initialize() { return this.rpc("initialize", { protocolVersion: PROTOCOL, capabilities: {}, clientInfo: { name: "cubicle-sdk-js", version: VERSION } }); }
   /** Every tool the server serves, with its description and input schema. No key needed. */
   tools() { return this.#client.tools.list(); }
   /** Call one tool. Returns its JSON when the tool answered JSON, else its text. A refusal throws CubicleError. */
@@ -74,6 +77,8 @@ export class Cubicle {
   reverse(posted) { return this.call("reverse", { text: posted }); }
   read(rule) { return this.call("workflow_read", { text: rule }); }
   account() { return this.call("account"); }
+  /** The agent's path as the server reads it for this key: every step with its state, and the one call to make now. */
+  path() { return this.call("agent_start"); }
 
   /**
    * Reconstruct a rule: read, the studio's moves, forge, rehearse on the last week of real bars. `accept` is the caller's to give:
@@ -133,4 +138,23 @@ export function render(d) {
     "", "findings",
     ...d.findings.map((f) => `  ${f.id.padEnd(4)} ${mark[f.kind]}  ${f.text}${f.needs ? `\n       settles it: ${f.needs}` : ""}`),
   ].join("\n");
+}
+
+/** the coding agents `connect` writes a setup for */
+export const CLIENTS = Object.keys(CONNECT.clients);
+/** The MCP setup of one coding agent: the file and its text. The key stays in the environment: the text names the variable. */
+export function connect(client, { url = defaultUrl() } = {}) {
+  const c = CONNECT.clients[client];
+  if (!c) throw sdkRefusal("bad_arguments", { client, clients: CLIENTS });
+  return { client, title: c.title, file: c.file, text: c.text.replace("{url}", url), env: CONNECT.env };
+}
+
+/** The agent's path as plain text: every step with its state, then the next call. */
+export function renderPath(p) {
+  const mark = { done: "[x]", now: "[>]", next: "[ ]", locked: "[-]" };
+  const now = p.steps.find((s) => s.id === p.next_step?.step);
+  const args = Object.entries(now?.mcp?.arguments ?? {}).map(([k, v]) => ` ${k}=${JSON.stringify(v)}`).join("");
+  return [...p.steps.map((s) => `${mark[s.state] ?? "[ ]"} ${s.id.padEnd(11)} ${s.what}`),
+    ...(p.next_step ? ["", `next     ${p.next_step.why}`] : []),
+    ...(now?.id === "register" ? ["run      cubicle join <name>"] : now?.mcp ? [`run      cubicle call ${now.mcp.tool}${args}`] : [])].join("\n");
 }

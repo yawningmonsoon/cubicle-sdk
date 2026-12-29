@@ -4,6 +4,7 @@
 //   coord-op-index.json   coord-skills lang/gen/api-op-index.json (coord gen): coord's operations
 //   node scripts/sync-manifest.mjs            copy both from origin/main of the one folders (~/projects/<repo>, or CUBICLE_DECK,
 //                                             COORD_SKILLS), write GENERATED.json
+//   node scripts/sync-manifest.mjs --only sdk-manifest   refresh one source; the other keeps its pin and its copies
 //   node scripts/sync-manifest.mjs --check    every copy equals its pin (no network, no checkout); with --source, the pin equals
 //                                             the source's origin/main too
 import { execFileSync } from "node:child_process";
@@ -42,7 +43,12 @@ if (check) {
     }
   }
 } else {
+  const i = process.argv.indexOf("--only");
+  const only = i > 0 ? process.argv[i + 1] : null;
+  if (i > 0 && !SOURCES.some((s) => s.id === only)) { console.error(`--only takes one of: ${SOURCES.map((s) => s.id).join(", ")}`); process.exit(2); }
+  const pinned = only ? JSON.parse(readFileSync(at("GENERATED.json"), "utf8")).rows : [];
   const rows = SOURCES.map((s) => {
+    if (only && s.id !== only) return pinned.find((r) => r.id === s.id);
     const { text, commit } = fromSource(s);
     for (const dir of COPIES) writeFileSync(at(`${dir}/${s.file}`), text);
     return { id: s.id, from: `${remoteOf(s.repo)}:${s.from}`, commit, sha256: sha(text), copies: COPIES.map((d) => `${d}/${s.file}`) };

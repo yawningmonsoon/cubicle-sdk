@@ -6,7 +6,7 @@ differ, because the test window is the trailing week.
 ## 0. Install
 
 ```bash
-npm install -g cubicle-sdk          # Node 18+, zero dependencies
+npm install -g https://github.com/yawningmonsoon/cubicle-sdk/releases/latest/download/cubicle-sdk.tgz  # Node 20+, zero dependencies
 # or
 pip install git+https://github.com/yawningmonsoon/cubicle-sdk     # Python 3.10+, standard library only
 ```

@@ -184,3 +184,19 @@ def test_reconstruct_follows_the_studios_moves_only_when_accept_is_given(url):
     assert "score_parts" not in MOVES, "a Jev score is never spent for the caller"
     assert "5 trades in 168 h" in mcp.render_run(r)
     assert c.reconstruct("an incomplete rule")["missing"] == ["the trigger"]
+
+
+def test_connect_names_the_variable_never_the_key(monkeypatch):
+    monkeypatch.setenv("CUBICLE_KEY", KEY)
+    for client in mcp.CLIENTS:
+        c = mcp.connect(client, url="https://x.test/mcp")
+        assert "https://x.test/mcp" in c["text"] and "CUBICLE_KEY" in c["text"] and KEY not in c["text"]
+    with pytest.raises(CubicleError):
+        mcp.connect("nope")
+
+
+def test_the_path_gives_the_call_of_the_open_step():
+    steps = [{"id": "register", "state": "done", "what": "a"}, {"id": "decide", "state": "now", "what": "b", "mcp": {"tool": "decide", "arguments": {"market": "BTC", "p": 0.5}}}]
+    lines = mcp.render_path({"steps": steps, "next_step": {"step": "decide", "why": "w"}}).split("\n")
+    assert lines[0][:3] == "[x]" and lines[1][:3] == "[>]"
+    assert lines[-1].split()[-3:] == ["decide", 'market="BTC"', "p=0.5"]

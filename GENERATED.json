@@ -5,8 +5,8 @@
   {
    "id": "sdk-manifest",
    "from": "yawningmonsoon/cubicle-deck:data/sdk-manifest.json",
-   "commit": "6cc0d1d0fc94cf75715cc05d5b21fade1da5d0e3",
-   "sha256": "aa5ce6686fedeb24108d319c9f0e06b06b49859743b14b149e45885a8a88138a",
+   "commit": "e63d189295f7cb502da1ccd01b8487a4148a5cb7",
+   "sha256": "0ab1740b8fc042767fa49728feebd752c201f2fc7912daa8640cc04867489015",
    "copies": [
     "js/gen/sdk-manifest.json",
     "cubicle_sdk/gen/sdk-manifest.json"

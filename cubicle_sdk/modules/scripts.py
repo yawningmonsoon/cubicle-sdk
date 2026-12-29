@@ -1,14 +1,10 @@
-"""scripts: the principal's own cubicle.scripts on the deck (the session). Rename and remove are the route's PATCH and DELETE:
-they answer not_in_manifest until the deck's OpenAPI lists them."""
+"""scripts: the principal's own cubicle.scripts on the deck (the session)."""
 from __future__ import annotations
 
 
 class Scripts:
     def __init__(self, c):
         self._c = c
-
-    def _path(self) -> str:
-        return self._c.ops.route("myScripts")["path"]
 
     def list(self):
         return self._c.route("myScripts")
@@ -20,7 +16,7 @@ class Scripts:
         return self._c.route("myScriptSave", body={"script": script})
 
     def rename(self, frm: str, to: str):
-        return self._c.route_at("PATCH", self._path(), body={"from": frm, "to": to})
+        return self._c.route("myScriptRename", body={"from": frm, "to": to})
 
     def remove(self, name: str):
-        return self._c.route_at("DELETE", self._path(), query={"name": name})
+        return self._c.route("myScriptDelete", query={"name": name})

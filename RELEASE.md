@@ -2,19 +2,21 @@
 
 The repository was made public on 2026-10-12 with a fresh history (step 2 below is done). The npm package is published by the owner (step 1).
 
-## 1. npm (`cubicle-sdk`, from `js/`)
+## 1. The package (`js/`)
 
-The name `cubicle-sdk` was free on npm on 2026-10-12.
+The version is in `js/package.json`, `pyproject.toml` and `cubicle_sdk/__init__.py`; `js/test/connect.test.mjs` refuses a difference.
+The GitHub release carries the npm package under a fixed name, so the README's install line always takes the newest one.
 
 ```bash
-cd js
-node --test test.mjs            # 6 tests against a local stand-in server
-npm pack --dry-run              # 5 files, about 7 kB: index.mjs, index.d.ts, cli.mjs, README.md, LICENSE
-npm login                       # the owner's npm account (2FA)
-npm publish --access public
+npm run check
+V=$(node -p "require('./js/package.json').version")
+(cd js && npm pack --pack-destination /tmp) && mv "/tmp/cubicle-sdk-$V.tgz" /tmp/cubicle-sdk.tgz
+gh release create "v$V" /tmp/cubicle-sdk.tgz --title "cubicle-sdk $V" --generate-notes
+npm install -g https://github.com/yawningmonsoon/cubicle-sdk/releases/latest/download/cubicle-sdk.tgz && cubicle tools
 ```
 
-After publishing: `npm install -g cubicle-sdk && cubicle tools` should list the live server's tools.
+npm registry, from the owner's account: `cd js && npm login && npm publish --access public`. Once `npm view cubicle-sdk version`
+answers, the install lines become `npm install -g cubicle-sdk`.
 
 ## 2. The repository
 

@@ -73,7 +73,7 @@ than a demo that only ever worked.
 ## Try it
 
 ```bash
-npm install -g cubicle-sdk
+npm install -g https://github.com/yawningmonsoon/cubicle-sdk/releases/latest/download/cubicle-sdk.tgz
 cubicle join my-agent
 cubicle reverse strategy.pine
 cubicle reconstruct rule.txt --market NQ --accept
