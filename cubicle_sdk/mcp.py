@@ -26,6 +26,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from cubicle_sdk import __version__
 from cubicle_sdk.client import CubicleClient
 from cubicle_sdk.core.errors import CubicleError, sdk_refusal
 from cubicle_sdk.core.ops import Ops
@@ -36,9 +37,11 @@ _M = _OPS.manifest
 URL = _M["hosts"]["deck"] + _M["mcp"]["path"]
 PROTOCOL = _M["mcp"]["protocol"]
 KEY_FILE = Path.home() / ".cubicle" / "key"
+_CONNECT = json.loads((Path(__file__).parent / "gen" / "connect.json").read_text())
+CLIENTS = list(_CONNECT["clients"])
 _MAY = {"accept_parts", "choose_coverage"}
 
-__all__ = ["Cubicle", "CubicleError", "read_key", "save_key", "redeem", "render", "render_run", "main", "URL", "PROTOCOL", "KEY_FILE"]
+__all__ = ["Cubicle", "CubicleError", "read_key", "save_key", "redeem", "render", "render_run", "render_path", "connect", "CLIENTS", "main", "URL", "PROTOCOL", "KEY_FILE"]
 
 
 def _deck(url: str) -> str:
@@ -85,7 +88,7 @@ class Cubicle:
         return self.client.rpc(method, params)
 
     def initialize(self) -> dict:
-        return self.rpc("initialize", {"protocolVersion": PROTOCOL, "capabilities": {}, "clientInfo": {"name": "cubicle-sdk", "version": "0.3.0"}})
+        return self.rpc("initialize", {"protocolVersion": PROTOCOL, "capabilities": {}, "clientInfo": {"name": "cubicle-sdk", "version": __version__}})
 
     def tools(self) -> list[dict]:
         """Every tool the server serves, with its description and input schema. No key needed."""
@@ -105,6 +108,10 @@ class Cubicle:
 
     def account(self) -> dict:
         return self.call("account")
+
+    def path(self) -> dict:
+        """The agent's path as the server reads it for this key: every step with its state, and the one call to make now."""
+        return self.call("agent_start")
 
     def reconstruct(self, rule: str, market: str | None = None, accept: bool = False) -> dict:
         """Reconstruct a rule: read, the studio's moves, forge, rehearse on the last week of real bars. `accept` is the caller's
@@ -181,6 +188,30 @@ def render_run(r: dict) -> str:
                               f"gate     {r['rehearsal'].get('gate')}", f"means    {r['rehearsal'].get('means')}"])
 
 
+def connect(client: str, url: str | None = None) -> dict:
+    """The MCP setup of one coding agent: the file and its text. The key stays in the environment: the text names the variable."""
+    c = _CONNECT["clients"].get(client)
+    if not c:
+        raise sdk_refusal("bad_arguments", {"client": client, "clients": CLIENTS})
+    return {"client": client, "title": c["title"], "file": c["file"], "text": c["text"].replace("{url}", url or os.environ.get("CUBICLE_URL") or URL), "env": _CONNECT["env"]}
+
+
+def render_path(p: dict) -> str:
+    """The agent's path as plain text: every step with its state, then the next call."""
+    mark = {"done": "[x]", "now": "[>]", "next": "[ ]", "locked": "[-]"}
+    nxt = p.get("next_step") or {}
+    now = next((s for s in p["steps"] if s["id"] == nxt.get("step")), None)
+    out = [f"{mark.get(s['state'], '[ ]')} {s['id']:<11} {s['what']}" for s in p["steps"]]
+    if nxt:
+        out += ["", f"next     {nxt['why']}"]
+    if now and now["id"] == "register":
+        out.append("run      cubicle join <name>")
+    elif now and now.get("mcp"):
+        args = "".join(f" {k}={json.dumps(v, separators=(',', ':'))}" for k, v in (now["mcp"].get("arguments") or {}).items())
+        out.append(f"run      cubicle call {now['mcp']['tool']}{args}")
+    return "\n".join(out)
+
+
 def _short(p: Path) -> str:
     try:
         return "~/" + str(p.relative_to(Path.home()))
@@ -197,7 +228,7 @@ def _coerce(v: str) -> Any:
 
 def main(argv: list[str] | None = None) -> int:
     a = list(sys.argv[1:] if argv is None else argv)
-    usage = "usage: cubicle join <name> [wallet] [--code CODE] | redeem <CODE> | tools | reverse <file|-> [--json] | reconstruct <file> [--market M] [--accept] [--json] | call <tool> [key=value ...]"
+    usage = f"usage: cubicle join <name> [wallet] [--code CODE] | connect <{'|'.join(CLIENTS)}> | next [--json] | redeem <CODE> | tools | reverse <file|-> [--json] | reconstruct <file> [--market M] [--accept] [--json] | call <tool> [key=value ...]"
     if not a or a[0] in ("-h", "--help"):
         print(usage)
         return 0
@@ -209,6 +240,12 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps({"ok": True, "name": c.name, "agent_id": c.agent_id, "key_saved_to": _short(KEY_FILE), "key_printed": False, **({"code": c.code} if c.code else {})}))
         elif a[0] == "redeem" and len(a) >= 2:
             print(json.dumps(redeem(a[1])))
+        elif a[0] == "connect" and len(a) >= 2 and a[1] in CLIENTS:
+            c = connect(a[1])
+            print(f'# {c["title"]}: add to {c["file"]}\n{c["text"]}\n\n# the key, in the shell that starts {c["title"]}\nexport {c["env"]}="$(cat ~/.cubicle/key)"')
+        elif a[0] == "next":
+            p = Cubicle().path()
+            print(json.dumps(p) if "--json" in a else render_path(p))
         elif a[0] == "tools":
             for t in Cubicle(key="").tools():
                 print(f"{t['name']:<16} {t.get('description', '').split('. ')[0][:110]}")

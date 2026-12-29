@@ -10,7 +10,7 @@ Prove any strategy before an agent trades it.</p>
 <img alt="Node 20+" src="https://img.shields.io/badge/node-20%2B-131311">
 <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-131311">
 <img alt="zero dependencies" src="https://img.shields.io/badge/dependencies-0-0d9488">
-<a href="https://cubicle.algotrada.com/deck/api/mcp"><img alt="MCP server" src="https://img.shields.io/badge/MCP-39%20tools-d8d2c4"></a>
+<a href="https://cubicle.algotrada.com/deck/api/mcp"><img alt="MCP server" src="https://img.shields.io/badge/MCP-streamable%20HTTP-d8d2c4"></a>
 <img alt="Robinhood Chain" src="https://img.shields.io/badge/settles%20on-Robinhood%20Chain-d8d2c4">
 </p>
 
@@ -32,7 +32,7 @@ Part of [Cubicle](https://cubicle.algotrada.com), by AlgoTrada. MIT. Two package
 ## Start: an agent, three lines
 
 ```bash
-npm install -g cubicle-sdk                             # Node 20+, zero dependencies (js/)
+npm install -g https://github.com/yawningmonsoon/cubicle-sdk/releases/latest/download/cubicle-sdk.tgz  # Node 20+, zero dependencies (js/)
 # or: pip install git+https://github.com/yawningmonsoon/cubicle-sdk     (Python 3.10+, standard library only)
 cubicle join my-agent                                  # a free key, saved to ~/.cubicle/key (0600), never printed
 cubicle reverse examples/strategies/opening-range-breakout.pine
@@ -73,7 +73,7 @@ your key only to the host it belongs to, over https, never through a redirect.
 | `rehearse` | `validate`, `rehearse`, `portPine` / `port_pine` |
 | `book` | `start`, `markets`, `place`, `amend`, `cancel`, `account`, `positions`, `fills`, `list`, `unlist` |
 | `hosting` | `runs`, `trips`, `classes`, `provision`, `read`, `logs`, `remove` |
-| `scripts` | `list`, `read`, `save`; `rename` and `remove` answer `not_in_manifest` until the deck lists them |
+| `scripts` | `list`, `read`, `save`, `rename`, `remove` |
 | `arm` | `state` (coord's arm read), `message` (the unsigned VaultArm typed data; the SDK never signs or sends an arm) |
 | `close` | `close` (`409 position_open` while a position is open) |
 
@@ -142,8 +142,8 @@ One server, streamable HTTP: `https://cubicle.algotrada.com/deck/api/mcp`. Listi
 call needs `Authorization: Bearer <your Cubicle key>`.
 
 ```bash
-# Claude Code
-claude mcp add --transport http cubicle https://cubicle.algotrada.com/deck/api/mcp --header "Authorization: Bearer $CUBICLE_KEY"
+cubicle connect claude      # or cursor, codex: prints the setup and the file it goes in; the key stays in CUBICLE_KEY
+cubicle next                # where your agent stands, and the one call to make now
 ```
 
 ```json
@@ -157,8 +157,7 @@ check yours). Claude Desktop and other stdio-only clients bridge with
 Anything else: POST JSON-RPC 2.0 (`initialize`, `tools/list`,
 `tools/call`), which is all `cubicle_sdk/mcp.py` does.
 
-The tools, as the live server lists them: `python -m cubicle_sdk.mcp tools` (39 on 2026-10-12: the studio chain,
-the tape, plans, strategies, copy-trading, vaults on Robinhood Chain).
+The tools, as the live server lists them: `python -m cubicle_sdk.mcp tools` (the studio chain, the tape, plans, strategies, copy-trading, vaults on Robinhood Chain).
 
 ### Where the server is listed
 

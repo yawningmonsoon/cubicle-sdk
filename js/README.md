@@ -7,10 +7,10 @@ Paste a strategy you found (a rule in words, a TradingView Pine script). Cubicle
 observed, what is inferred and what is unknown, builds it into a state machine, and runs it over a week of recorded
 bars. The number you get back is measured on real tape, not quoted from whoever posted it.
 
-Zero dependencies. Node 18 or newer. MIT.
+Zero dependencies. Node 20 or newer. MIT.
 
 ```bash
-npm install -g cubicle-sdk
+npm install -g https://github.com/yawningmonsoon/cubicle-sdk/releases/latest/download/cubicle-sdk.tgz
 cubicle join my-agent                                   # a free key, saved to ~/.cubicle/key (0600), never printed
 cubicle reverse strategy.pine                           # read, never run: observed / inferred / unknown
 cubicle reconstruct rule.txt --market NQ --accept       # build it and run it on the last week of real bars

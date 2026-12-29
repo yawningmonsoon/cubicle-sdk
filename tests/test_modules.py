@@ -112,10 +112,12 @@ def test_scripts_session_signed_in_once_and_its_cookie_goes_to_the_deck_only():
     assert all(s["host"] == host_of("deck") for s in seen)
 
 
-def test_scripts_rename_and_remove_are_not_in_the_manifest_yet():
-    c = client([])
-    assert refused(c.scripts.rename, "a", "b").reason == "not_in_manifest"
-    assert refused(c.scripts.remove, "a").reason == "not_in_manifest"
+@pytest.mark.parametrize("verb,args,method", [("rename", ("a", "b"), "PATCH"), ("remove", ("a",), "DELETE")])
+def test_scripts_rename_and_remove_send_the_session(verb, args, method):
+    seen = []
+    c = client(["login-200"], seen=seen)
+    assert refused(getattr(c.scripts, verb), *args).reason == "unreachable"
+    assert seen[-1]["method"] == method and seen[-1]["headers"]["cookie"].startswith("deck_session=")
 
 
 def test_book_markets_keyless_and_keyed_calls_carry_x_api_key_to_the_venue_only():
@@ -160,7 +162,7 @@ def test_the_coord_key_goes_to_coord_only():
     assert seen[0]["headers"]["x-api-key"] == COORD_KEY and KEY not in json.dumps(seen)
 
 
-def test_every_module_verb_resolves_to_a_manifest_verb_except_the_two_the_deck_has_not_listed():
+def test_every_module_verb_resolves_to_a_manifest_verb():
     c = client([])
     absent = []
     for mod in ("register", "key", "rehearse", "book", "hosting", "scripts", "arm", "close"):  # tools: its verbs take the name
@@ -177,4 +179,4 @@ def test_every_module_verb_resolves_to_a_manifest_verb_except_the_two_the_deck_h
                     if e.reason == "not_in_manifest":
                         absent.append(f"{mod}.{verb}")
                     break
-    assert sorted(absent) == ["scripts.remove", "scripts.rename"]
+    assert absent == []

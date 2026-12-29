@@ -160,7 +160,6 @@
     401,
     404,
     409,
-    502,
     503
    ]
   },
@@ -365,7 +364,6 @@
     401,
     409,
     422,
-    502,
     503
    ]
   },
@@ -504,7 +502,6 @@
     200,
     401,
     422,
-    502,
     503
    ]
   },
@@ -552,7 +549,76 @@
     400,
     401,
     422,
-    502,
+    503
+   ]
+  },
+  {
+   "op": "planByCard",
+   "host": "deck",
+   "method": "POST",
+   "path": "/plans/card",
+   "access": "session",
+   "tag": "plans",
+   "params": [],
+   "body": {
+    "type": "object",
+    "properties": {
+     "plan": {
+      "type": "string"
+     },
+     "portal": {
+      "type": "boolean"
+     }
+    }
+   },
+   "statuses": [
+    200,
+    401,
+    404,
+    422,
+    503
+   ]
+  },
+  {
+   "op": "planCardGrant",
+   "host": "deck",
+   "method": "POST",
+   "path": "/plans/card/grant",
+   "access": "key",
+   "tag": "plans",
+   "params": [],
+   "body": {
+    "type": "object",
+    "properties": {
+     "agent_id": {
+      "type": "string"
+     },
+     "plan": {
+      "type": "string"
+     },
+     "invoice": {
+      "type": "string"
+     },
+     "amount_micro": {
+      "type": "integer"
+     },
+     "livemode": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "agent_id",
+     "plan",
+     "invoice",
+     "amount_micro",
+     "livemode"
+    ]
+   },
+   "statuses": [
+    200,
+    401,
+    409,
+    422,
     503
    ]
   },
@@ -602,7 +668,6 @@
     400,
     401,
     422,
-    502,
     503
    ]
   },
@@ -1021,6 +1086,78 @@
     401,
     403,
     404
+   ]
+  },
+  {
+   "op": "studioChats",
+   "host": "deck",
+   "method": "GET",
+   "path": "/studio/chats",
+   "access": "key",
+   "tag": "studio",
+   "params": [],
+   "body": null,
+   "statuses": [
+    200,
+    401
+   ]
+  },
+  {
+   "op": "studioChatsKeep",
+   "host": "deck",
+   "method": "PUT",
+   "path": "/studio/chats",
+   "access": "key",
+   "tag": "studio",
+   "params": [],
+   "body": {
+    "type": "object",
+    "properties": {
+     "chats": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      }
+     },
+     "active": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "chats"
+    ]
+   },
+   "statuses": [
+    200,
+    400,
+    401,
+    409,
+    413,
+    422
+   ]
+  },
+  {
+   "op": "studioRead",
+   "host": "deck",
+   "method": "POST",
+   "path": "/studio/read",
+   "access": "key",
+   "tag": "studio",
+   "params": [],
+   "body": {
+    "type": "object",
+    "properties": {
+     "text": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "text"
+    ]
+   },
+   "statuses": [
+    200,
+    401
    ]
   },
   {
@@ -1484,7 +1621,7 @@
     200,
     401,
     422,
-    502
+    503
    ]
   },
   {
@@ -1566,7 +1703,6 @@
     200,
     401,
     422,
-    502,
     503
    ]
   },
@@ -1582,7 +1718,6 @@
    "statuses": [
     200,
     401,
-    502,
     503
    ]
   },
@@ -1962,7 +2097,7 @@
     200,
     403,
     404,
-    502
+    503
    ]
   },
   {
@@ -2146,6 +2281,47 @@
    ]
   },
   {
+   "op": "scriptImportPine",
+   "host": "deck",
+   "method": "POST",
+   "path": "/script/import-pine",
+   "access": "optional",
+   "tag": "records",
+   "params": [],
+   "body": {
+    "type": "object",
+    "properties": {
+     "pine": {
+      "type": "string"
+     },
+     "market": {
+      "type": "string"
+     },
+     "tf": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "keep": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "pine"
+    ]
+   },
+   "statuses": [
+    200,
+    400,
+    401,
+    402,
+    413,
+    422,
+    429
+   ]
+  },
+  {
    "op": "myScripts",
    "host": "deck",
    "method": "GET",
@@ -2199,7 +2375,63 @@
    "statuses": [
     200,
     401,
+    409,
     422
+   ]
+  },
+  {
+   "op": "myScriptRename",
+   "host": "deck",
+   "method": "PATCH",
+   "path": "/me/scripts",
+   "access": "session",
+   "tag": "records",
+   "params": [],
+   "body": {
+    "type": "object",
+    "properties": {
+     "from": {
+      "type": "string"
+     },
+     "to": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "from",
+     "to"
+    ]
+   },
+   "statuses": [
+    200,
+    401,
+    404,
+    409,
+    422
+   ]
+  },
+  {
+   "op": "myScriptDelete",
+   "host": "deck",
+   "method": "DELETE",
+   "path": "/me/scripts",
+   "access": "session",
+   "tag": "records",
+   "params": [
+    {
+     "name": "name",
+     "in": "query",
+     "required": true,
+     "schema": {
+      "type": "string"
+     }
+    }
+   ],
+   "body": null,
+   "statuses": [
+    200,
+    401,
+    404
    ]
   },
   {
@@ -2656,7 +2888,7 @@
     403,
     422,
     429,
-    502
+    503
    ]
   },
   {
@@ -2838,7 +3070,7 @@
     400,
     401,
     422,
-    502
+    503
    ]
   },
   {
@@ -3108,7 +3340,7 @@
     400,
     401,
     409,
-    504
+    503
    ]
   },
   {
@@ -3133,7 +3365,7 @@
     200,
     400,
     401,
-    504
+    503
    ]
   },
   {
@@ -3534,7 +3766,7 @@
    "host": "deck",
    "method": "POST",
    "path": "/chat",
-   "access": "session",
+   "access": "key",
    "tag": "chat",
    "params": [],
    "body": {
@@ -3572,7 +3804,7 @@
    "host": "deck",
    "method": "GET",
    "path": "/chat",
-   "access": "session",
+   "access": "key",
    "tag": "chat",
    "params": [
     {
@@ -3628,8 +3860,7 @@
     401,
     422,
     429,
-    502,
-    504
+    503
    ]
   },
   {
@@ -3660,7 +3891,7 @@
     400,
     401,
     422,
-    504
+    503
    ]
   },
   {
@@ -5015,10 +5246,23 @@
       "type": "string"
      },
      "tf": {
-      "type": "string"
+      "type": "string",
+      "enum": [
+       "1s",
+       "15s",
+       "1m",
+       "5m",
+       "15m",
+       "1h",
+       "4h",
+       "1d"
+      ]
      },
      "name": {
       "type": "string"
+     },
+     "keep": {
+      "type": "boolean"
      }
     },
     "required": [
@@ -5144,10 +5388,14 @@
      "tf": {
       "type": "string",
       "enum": [
+       "1s",
        "15s",
        "1m",
        "5m",
-       "1h"
+       "15m",
+       "1h",
+       "4h",
+       "1d"
       ]
      },
      "from": {
@@ -5438,7 +5686,8 @@
        "score_parts",
        "accept_parts",
        "choose_coverage",
-       "reset"
+       "reset",
+       "publish"
       ]
      },
      "choice": {
@@ -5447,6 +5696,9 @@
        "approximate",
        "stop"
       ]
+     },
+     "name": {
+      "type": "string"
      }
     },
     "required": [

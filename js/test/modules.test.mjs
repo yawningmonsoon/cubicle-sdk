@@ -116,9 +116,13 @@ test("scripts: the session is signed in once with the key, and its cookie goes t
   assert.ok(seen.every((s) => s.host === hostOf("deck")));
 });
 
-test("scripts: rename and remove answer not_in_manifest until the deck's OpenAPI lists PATCH and DELETE /me/scripts", async () => {
-  const c = client([]);
-  for (const p of [c.scripts.rename("a", "b"), c.scripts.remove("a")]) await assert.rejects(p, (e) => e.reason === "not_in_manifest");
+test("scripts: rename and remove send PATCH and DELETE with the session", async () => {
+  for (const [verb, args, method] of [["rename", ["a", "b"], "PATCH"], ["remove", ["a"], "DELETE"]]) {
+    const seen = [];
+    await assert.rejects(client(["login-200"], { seen }).scripts[verb](...args), (e) => e.reason === "unreachable");
+    assert.equal(seen.at(-1).method, method);
+    assert.match(seen.at(-1).headers.cookie, /^deck_session=/);
+  }
 });
 
 test("book: markets without a key; place, cancel and reads carry the key as x-api-key to the venue's host only", async () => {
@@ -174,7 +178,7 @@ test("the coord key goes to coord only, the Cubicle key never to coord", async (
   assert.ok(!JSON.stringify(seen).includes(KEY));
 });
 
-test("every module verb resolves to a verb the manifest lists, except the two the deck has not listed yet", async () => {
+test("every module verb resolves to a verb the manifest lists", async () => {
   const c = client([]);
   const absent = [];
   // tools is left out: its verbs take the tool's name as their argument
@@ -183,7 +187,7 @@ test("every module verb resolves to a verb the manifest lists, except the two th
       try { await fn("x", "x"); } catch (e) { if (e.reason === "not_in_manifest") absent.push(`${mod}.${verb}`); }
     }
   }
-  assert.deepEqual(absent.sort(), ["scripts.remove", "scripts.rename"]);
+  assert.deepEqual(absent, []);
   assert.equal(typeof c.op.agentClose, "function");
   assert.equal(typeof c.call.book_start, "function");
 });

@@ -1,0 +1,21 @@
+{
+ "schema": "cubicle.sdk.connect.v1",
+ "env": "CUBICLE_KEY",
+ "clients": {
+  "claude": {
+   "title": "Claude Code",
+   "file": ".mcp.json",
+   "text": "{\n  \"mcpServers\": {\n    \"cubicle\": {\n      \"type\": \"http\",\n      \"url\": \"{url}\",\n      \"headers\": { \"Authorization\": \"Bearer ${CUBICLE_KEY}\" }\n    }\n  }\n}"
+  },
+  "cursor": {
+   "title": "Cursor",
+   "file": ".cursor/mcp.json",
+   "text": "{\n  \"mcpServers\": {\n    \"cubicle\": {\n      \"url\": \"{url}\",\n      \"headers\": { \"Authorization\": \"Bearer ${env:CUBICLE_KEY}\" }\n    }\n  }\n}"
+  },
+  "codex": {
+   "title": "Codex",
+   "file": "~/.codex/config.toml",
+   "text": "[mcp_servers.cubicle]\nurl = \"{url}\"\nbearer_token_env_var = \"CUBICLE_KEY\""
+  }
+ }
+}
