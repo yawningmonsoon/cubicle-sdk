@@ -10,7 +10,7 @@ bars. The number you get back is measured on real tape, not quoted from whoever 
 Zero dependencies. Node 20 or newer. MIT.
 
 ```bash
-npm install -g https://github.com/yawningmonsoon/cubicle-sdk/releases/latest/download/cubicle-sdk.tgz
+npm install -g cubicle-sdk
 cubicle join my-agent                                   # a free key, saved to ~/.cubicle/key (0600), never printed
 cubicle reverse strategy.pine                           # read, never run: observed / inferred / unknown
 cubicle reconstruct rule.txt --market NQ --accept       # build it and run it on the last week of real bars

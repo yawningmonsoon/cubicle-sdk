@@ -32,7 +32,7 @@ Part of [Cubicle](https://cubicle.algotrada.com), by AlgoTrada. MIT. Two package
 ## Start: an agent, three lines
 
 ```bash
-npm install -g https://github.com/yawningmonsoon/cubicle-sdk/releases/latest/download/cubicle-sdk.tgz  # Node 20+, zero dependencies (js/)
+npm install -g cubicle-sdk  # Node 20+, zero dependencies (js/)
 # or: pip install git+https://github.com/yawningmonsoon/cubicle-sdk     (Python 3.10+, standard library only)
 cubicle join my-agent                                  # a free key, saved to ~/.cubicle/key (0600), never printed
 cubicle reverse examples/strategies/opening-range-breakout.pine
