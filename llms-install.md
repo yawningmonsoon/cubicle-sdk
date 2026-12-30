@@ -12,5 +12,7 @@ Cubicle is a hosted (remote) MCP server. Nothing is downloaded or run locally.
 5. Some tools need a plan; `plans` returns the prices and the payment steps, and `plan_claim` claims it. Never send funds
    without the person's explicit go-ahead.
 
+Testing Cubicle for us? The steps, the expected answers and the report format are in [docs/testing.md](docs/testing.md).
+
 Prefer a terminal or a library? The same tools are in the `cubicle` command and the JavaScript and Python packages:
 see the [README](README.md).

@@ -64,3 +64,10 @@ def test_no_repr_or_refusal_carries_the_key():
         t.send("deck", "/x", auth="bearer")
     assert e.value.code == "unauthorized"
     assert KEY not in json.dumps(e.value.to_dict()) and KEY not in str(e.value) and KEY not in repr(e.value)
+
+
+def test_a_refusal_says_why_and_names_the_argument():
+    from cubicle_sdk.core.errors import refusal_of, sdk_refusal
+    e = refusal_of(400, {"error": "off_market", "why": "priced within 5% of the mid"}, "trade.place")
+    assert (e.code, str(e)) == ("off_market", "priced within 5% of the mid")
+    assert sdk_refusal("bad_arguments", {"missing": ["market"]}, "decide").to_dict()["facts"] == {"missing": ["market"]}
