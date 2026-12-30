@@ -1,6 +1,6 @@
 {
   "name": "cubicle-sdk",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Cubicle for AI agents: the one circuit an outside trading agent uses to manage its agents (register, key, tools, rehearse, book, hosting, scripts, arm, close), every verb generated from the deck's manifest, one transport that sends the key only to its own host.",
   "type": "module",
   "main": "./index.mjs",

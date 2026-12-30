@@ -4,6 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { inspect } from "node:util";
 import { Transport, keyedRefusal } from "../core/transport.mjs";
+import { refusalOf, sdkRefusal } from "../core/errors.mjs";
 
 const KEY = ["fixture", "transport", "key"].join("-");
 const ok = (seen) => async (url, init) => { seen.push({ url, init }); return new Response("{\"ok\":true}", { status: 200, headers: { "content-type": "application/json" } }); };
@@ -52,4 +53,11 @@ test("no serialisation, inspection or refusal carries the key", async () => {
   const e = await t.send({ host: "deck", path: "/x", auth: "bearer" }).catch((x) => x);
   assert.equal(e.code, "unauthorized");
   assert.ok(![JSON.stringify(e), e.message, e.stack, inspect(e)].some((s) => s.includes(KEY)));
+});
+
+test("a refusal says why in the server's words, and names the argument the SDK refused", () => {
+  const e = refusalOf(400, { error: "off_market", why: "priced within 5% of the mid" }, "trade.place");
+  assert.equal(e.code, "off_market");
+  assert.equal(e.message, "priced within 5% of the mid");
+  assert.deepEqual(sdkRefusal("bad_arguments", { missing: ["market"] }, "decide").toJSON().facts, { missing: ["market"] });
 });

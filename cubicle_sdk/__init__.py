@@ -14,7 +14,7 @@ anything mint one. Shipping an inert stub would be worse than shipping
 nothing, so this package ships nothing there until the wire exists.
 """
 
-__version__ = "0.4.0"
+__version__ = "0.4.1"
 
 from cubicle_sdk.types import (  # noqa: F401
     CausalityBlock,

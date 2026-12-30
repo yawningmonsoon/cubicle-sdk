@@ -19,7 +19,7 @@ export declare class CubicleError extends Error {
   body: unknown;
   facts: Record<string, unknown> | null;
   is(x: string | number): boolean;
-  toJSON(): { status: number; code: string | null; rpc: number | null; reason: Reason | null; op: string | null; message: string; next: unknown };
+  toJSON(): { status: number; code: string | null; rpc: number | null; reason: Reason | null; op: string | null; message: string; next: unknown; facts: Record<string, unknown> | null };
 }
 
 export type HostName = "deck" | "venue" | "hosting" | "coord";

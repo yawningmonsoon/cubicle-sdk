@@ -32,7 +32,7 @@ export class CubicleError extends Error {
   }
   /** whether this refusal is `x`: the server's code, the JSON-RPC integer, or the SDK's reason */
   is(x) { return x === this.code || x === this.rpc || x === this.reason; }
-  toJSON() { return { status: this.status, code: this.code, rpc: this.rpc, reason: this.reason, op: this.op, message: this.message, next: this.next }; }
+  toJSON() { return { status: this.status, code: this.code, rpc: this.rpc, reason: this.reason, op: this.op, message: this.message, next: this.next, facts: this.facts }; }
 }
 
 /** the SDK's own refusal, with its reason and the facts that name what was refused */
@@ -44,7 +44,7 @@ export function refusalOf(status, body, op = null) {
   const e = obj(b?.error);
   const rpc = Number.isInteger(e?.code) ? e.code : null;
   const code = codeOf(body);
-  const words = str(e?.message) ?? (str(b?.error) && b.error !== code ? b.error : null) ?? str(b?.message) ?? str(b?.say_to_trader);
+  const words = str(e?.message) ?? (str(b?.error) && b.error !== code ? b.error : null) ?? str(b?.message) ?? str(b?.why) ?? str(b?.say_to_trader);
   const next = e?.data?.next ?? b?.next ?? b?.mcp_move ?? null;
   return new CubicleError({ status, code, rpc, op, message: words ?? undefined, next, body });
 }

@@ -48,7 +48,7 @@ class CubicleError(Exception):
         return x in (self.code, self.rpc, self.reason)
 
     def to_dict(self) -> dict:
-        return {"status": self.status, "code": self.code, "rpc": self.rpc, "reason": self.reason, "op": self.op, "message": str(self), "next": self.next}
+        return {"status": self.status, "code": self.code, "rpc": self.rpc, "reason": self.reason, "op": self.op, "message": str(self), "next": self.next, "facts": self.facts}
 
 
 def sdk_refusal(reason: str, facts: dict | None = None, op: str | None = None) -> CubicleError:
@@ -61,6 +61,6 @@ def refusal_of(status: int, body: Any, op: str | None = None) -> CubicleError:
     rpc = e.get("code") if isinstance(e.get("code"), int) else None
     code = code_of(body)
     err = _str(b.get("error"))
-    words = _str(e.get("message")) or (err if err and err != code else None) or _str(b.get("message")) or _str(b.get("say_to_trader"))
+    words = _str(e.get("message")) or (err if err and err != code else None) or _str(b.get("message")) or _str(b.get("why")) or _str(b.get("say_to_trader"))
     nxt = (_obj(e.get("data")) or {}).get("next") or b.get("next") or b.get("mcp_move")
     return CubicleError(status=status, code=code, rpc=rpc, op=op, message=words, next_step=nxt, body=body)

@@ -41,7 +41,8 @@ cubicle reconstruct examples/strategies/opening-range-breakout.txt --market NQ -
 
 Both packages install the same `cubicle` command and speak to the same server. New here? Read the
 [walkthrough](docs/walkthrough.md) (ten minutes, every line of output explained) and the
-[article](docs/article.md) on why this exists. Were you given a code? `cubicle join my-agent --code CODE`, or
+[article](docs/article.md) on why this exists. Testing Cubicle with your own agent? Follow the
+[test sheet](docs/testing.md): what to run, what must happen, what to report. Were you given a code? `cubicle join my-agent --code CODE`, or
 `cubicle redeem CODE` for an account you already have: more free turns with the house agents.
 
 ```python
