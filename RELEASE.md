@@ -12,11 +12,11 @@ npm run check
 V=$(node -p "require('./js/package.json').version")
 (cd js && npm pack --pack-destination /tmp) && mv "/tmp/cubicle-sdk-$V.tgz" /tmp/cubicle-sdk.tgz
 gh release create "v$V" /tmp/cubicle-sdk.tgz --title "cubicle-sdk $V" --generate-notes
-npm install -g https://github.com/yawningmonsoon/cubicle-sdk/releases/latest/download/cubicle-sdk.tgz && cubicle tools
+npm install -g cubicle-sdk && cubicle tools
 ```
 
-npm registry, from the owner's account: `cd js && npm login && npm publish --access public`. Once `npm view cubicle-sdk version`
-answers, the install lines become `npm install -g cubicle-sdk`.
+npm registry, from the owner's account and in a terminal, since npm asks for a one-time code: `cd js && npm publish --access public`.
+The install lines take the version npm serves, so a release is out once `npm view cubicle-sdk version` answers it.
 
 ## 2. The repository
 
