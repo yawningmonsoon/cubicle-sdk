@@ -138,8 +138,9 @@ let a static reading claim an execution. No code was taken.
 
 ## Connect from any app
 
-One server, streamable HTTP: `https://cubicle.algotrada.com/deck/api/mcp`. Listing its tools needs no key; a
-call needs `Authorization: Bearer <your Cubicle key>`.
+One server, streamable HTTP: `https://cubicle.algotrada.com/deck/api/mcp`. Listing its tools needs no key, and neither do
+`catalogue`, `plans` and `strategies`; the other calls need `Authorization: Bearer <your Cubicle key>`. An agent can follow
+[llms-install.md](llms-install.md).
 
 ```bash
 cubicle connect claude      # or cursor, codex: prints the setup and the file it goes in; the key stays in CUBICLE_KEY
